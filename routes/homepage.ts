@@ -1,5 +1,5 @@
-import { Context, Hono } from "@hono/hono";
-import { html } from "@hono/hono/html";
+import { Context, Hono } from "hono";
+import { html } from "hono/html";
 import { db } from "../database/knex.ts";
 import { isLoggedIn } from "../cryptography.ts";
 

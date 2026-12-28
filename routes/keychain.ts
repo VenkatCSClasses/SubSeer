@@ -1,6 +1,5 @@
 import { Hono } from "hono";
 import { db } from "../database/knex.ts";
-import { Buffer } from "node:buffer";
 import {
   createNonce,
   importPublicKey,
@@ -41,7 +40,7 @@ app.put("/store", async (c) => {
       throw new Error("User is not a member of this household.");
     }
 
-    const publicKeysInHousehold: { public_key: Buffer; user_id: number }[] =
+    const publicKeysInHousehold: { public_key: Uint8Array; user_id: number }[] =
       await db(
         "household_membership",
       )
@@ -190,7 +189,7 @@ app.post("/unlock", async (c) => {
   const nonceValid = await validateNonce(nonce);
 
   try {
-    const selectResult: { encrypted_service_password: Buffer } =
+    const selectResult: { encrypted_service_password: Uint8Array } =
       await db.select().from("user_vault_access").where({
         user_id: userId,
         item_id: credentialId,

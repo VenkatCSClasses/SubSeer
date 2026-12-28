@@ -1,7 +1,7 @@
 // Assisted-by: GitHub Copilot:GPT-5.3-Codex [apply_patch] [get_errors]
 // and claude opus 4.7 to fix the mess :)
 
-import { Context, Hono } from "@hono/hono";
+import { Context, Hono } from "hono";
 import { html, raw } from "hono/html";
 import type { HtmlEscapedString } from "hono/utils/html";
 import { db } from "../database/knex.ts";

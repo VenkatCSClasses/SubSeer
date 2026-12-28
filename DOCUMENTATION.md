@@ -35,16 +35,16 @@ It is recommended to interact with this project at the link below:<br>
 
 Before running SubSeer, ensure you have the following installed:
 
-1. **Deno** (v1.40 or higher)
-   - [Installation Guide](https://docs.deno.com/runtime/manual/getting_started/installation)
-   - Verify installation: `deno --version`
+1. **Node.js** (use an npm-compatible LTS release)
+   - Verify installation: `node --version`
+   - Verify npm: `npm --version`
 
-2. **PostgreSQL** (v12 or higher) - Required for production
+2. **Cloudflare Wrangler**
+   - Installed as a project dependency; run commands through `npx wrangler`
+
+3. **PostgreSQL** (v12 or higher) - Required for production
    - [Installation Guide](https://www.postgresql.org/download/)
    - Or use Docker: `docker-compose up -d` (if docker-compose.yml is available)
-
-3. **Node.js** (optional, for package management)
-   - Required if you need to manage npm dependencies
 
 ---
 
@@ -85,9 +85,8 @@ CREATE DATABASE subseer OWNER subseer;
 ```
 
 ### Step 4: Install Dependencies
-Deno automatically downloads dependencies on first run, but you can pre-fetch them:
 ```bash
-deno cache main.ts
+npm install
 ```
 
 ---
@@ -96,15 +95,14 @@ deno cache main.ts
 
 ### Start the Development Server
 ```bash
-deno task start
+npm run dev
 ```
 
 **What this does:**
-- Runs database migrations automatically
-- Starts the Hono web server
-- Watches for file changes and auto-reloads
-- Allows network access and file system access as needed
-- Server runs on `http://localhost:8000` (default)
+- Starts Wrangler's local Cloudflare Workers environment
+- Serves static assets through the `ASSETS` binding
+- Connects database-backed routes to `DATABASE_URL` or `HYPERDRIVE`
+- Server runs on the URL printed by Wrangler (normally `http://localhost:8787`)
 
 ### Access the Application
 Open your browser and navigate to:
@@ -187,11 +185,11 @@ Each account stores:
 
 ## Testing
 
-The SubSeer application includes two types of tests: **Component Tests** and **System/Integration Tests**. Both are written using Deno's testing framework (`@std/testing`).
+The SubSeer application includes Worker-compatible unit tests and a PostgreSQL integration test. Vitest runs both through the project test script.
 
 ### Running Tests
 ```bash
-deno task check
+npm test
 ```
 
 This command:
@@ -382,10 +380,7 @@ The application automatically runs database migrations on startup using Knex.js.
 
 ### Manual Migration
 
-To manually run migrations:
-```bash
-deno run --allow-net --ignore-env --allow-read --allow-write migrate.ts
-```
+To run migrations, call `runMigrations()` from the Worker entry or a migration-enabled development path. For a dedicated Node integration test, set `TEST_DATABASE_URL` before running `npm test`.
 
 ### Database Schema Overview
 
@@ -401,17 +396,12 @@ deno run --allow-net --ignore-env --allow-read --allow-write migrate.ts
 ## Troubleshooting
 
 ### Port Already in Use
-**Error:** `listen EADDRINUSE: address already in use :::8000`
+**Error:** Wrangler reports that port 8787 is already in use.
 
 **Solution:**
 ```bash
-# Find process using port 8000
-lsof -i :8000
-
-# Kill the process (replace PID with actual process ID)
-kill -9 <PID>
-
-# Or use a different port by modifying main.ts
+lsof -i :8787
+npm run dev -- --port 8788
 ```
 
 ### Database Connection Failed
@@ -432,12 +422,9 @@ kill -9 <PID>
 
 **Solution:**
 ```bash
-# Clear node_modules and deno cache
-rm -rf node_modules
-deno cache --reload main.ts
-
-# Re-run tests
-deno task check
+rm -rf node_modules package-lock.json
+npm install
+npm test
 ```
 
 ### Missing Dependencies
@@ -445,44 +432,30 @@ deno task check
 
 **Solution:**
 ```bash
-# Reload Deno cache
-deno cache --reload main.ts
-
-# Install dependencies
-deno task install
+npm install
 ```
 
-### Permission Errors
-**Error:** `Permission denied` when accessing files or network
+### Worker Binding Errors
+**Error:** `ASSETS`, `DATABASE_URL`, or `HYPERDRIVE` is unavailable.
 
 **Solution:**
-- Ensure the `deno task start` command in `deno.json` includes necessary permissions:
-  - `--allow-net` - Network access
-  - `--allow-read=.` - File read access
-  - `--allow-write` - File write access
+- Confirm `assets.directory` and `assets.binding` in `wrangler.jsonc`.
+- Set `DATABASE_URL` for local PostgreSQL development or configure a Hyperdrive binding for deployment.
+- Restart Wrangler after changing bindings.
 
 ---
 
 ## Development Workflow
 
-### Code Formatting
+### Worker Validation
 ```bash
-deno fmt **/*.ts
-```
-
-### Type Checking
-```bash
-deno check main.ts
-```
-
-### Linting
-```bash
-deno lint
+npm test
+npx wrangler deploy --dry-run
 ```
 
 ### Running Individual Test Files
 ```bash
-IS_TEST=1 deno test --allow-sys --allow-ffi --allow-net --allow-env --allow-read=. tests/cryptography_test.ts
+npx vitest run --config vitest.config.ts tests/cryptography_test.ts
 ```
 
 ---
@@ -491,7 +464,7 @@ IS_TEST=1 deno test --allow-sys --allow-ffi --allow-net --allow-env --allow-read
 
 1. **Never commit `.env` files** containing secrets to version control
 2. **Use strong passwords** when creating user accounts
-3. **Keep Deno and dependencies updated** for security patches
+3. **Keep Wrangler, Node.js, and npm dependencies updated** for security patches
 4. **PostgreSQL passwords** should be changed in production
 5. **JWT secret** is derived from cryptographic functions for security
 6. **All credentials** are encrypted before storage using RSA and AES-GCM
@@ -503,7 +476,7 @@ IS_TEST=1 deno test --allow-sys --allow-ffi --allow-net --allow-env --allow-read
 For additional help:
 - Check the README.md for project overview
 - Review test files for usage examples
-- Consult Deno documentation: https://docs.deno.com
+- Consult Cloudflare Workers documentation: https://developers.cloudflare.com/workers/
 - Hono documentation: https://hono.dev
 - PostgreSQL documentation: https://www.postgresql.org/docs/
 

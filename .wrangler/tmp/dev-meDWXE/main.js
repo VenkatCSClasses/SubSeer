@@ -868,9 +868,9 @@ var require_string = __commonJS({
     function escapeString(val, finalEscape, ctx) {
       let chunkIndex = charsRegex.lastIndex = 0;
       let escapedVal = "";
-      let match3;
-      while (match3 = charsRegex.exec(val)) {
-        escapedVal += val.slice(chunkIndex, match3.index) + charsMap[match3[0]];
+      let match2;
+      while (match2 = charsRegex.exec(val)) {
+        escapedVal += val.slice(chunkIndex, match2.index) + charsMap[match2[0]];
         chunkIndex = charsRegex.lastIndex;
       }
       if (chunkIndex === 0) {
@@ -3599,14 +3599,14 @@ var require_ms = __commonJS({
       if (str.length > 100) {
         return;
       }
-      var match3 = /^(-?(?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(
+      var match2 = /^(-?(?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(
         str
       );
-      if (!match3) {
+      if (!match2) {
         return;
       }
-      var n = parseFloat(match3[1]);
-      var type = (match3[2] || "ms").toLowerCase();
+      var n = parseFloat(match2[1]);
+      var type = (match2[2] || "ms").toLowerCase();
       switch (type) {
         case "years":
         case "year":
@@ -3743,19 +3743,19 @@ var require_common = __commonJS({
             args.unshift("%O");
           }
           let index = 0;
-          args[0] = args[0].replace(/%([a-zA-Z%])/g, (match3, format) => {
-            if (match3 === "%%") {
+          args[0] = args[0].replace(/%([a-zA-Z%])/g, (match2, format) => {
+            if (match2 === "%%") {
               return "%";
             }
             index++;
             const formatter = createDebug.formatters[format];
             if (typeof formatter === "function") {
               const val = args[index];
-              match3 = formatter.call(self2, val);
+              match2 = formatter.call(self2, val);
               args.splice(index, 1);
               index--;
             }
-            return match3;
+            return match2;
           });
           createDebug.formatArgs.call(self2, args);
           const logFn = self2.log || createDebug.log;
@@ -3987,12 +3987,12 @@ var require_browser = __commonJS({
       args.splice(1, 0, c, "color: inherit");
       let index = 0;
       let lastC = 0;
-      args[0].replace(/%[a-zA-Z%]/g, (match3) => {
-        if (match3 === "%%") {
+      args[0].replace(/%[a-zA-Z%]/g, (match2) => {
+        if (match2 === "%%") {
           return;
         }
         index++;
-        if (match3 === "%c") {
+        if (match2 === "%c") {
           lastC = index;
         }
       });
@@ -5743,12 +5743,12 @@ var require_query_executioner = __commonJS({
     function formatQuery(sql, bindings, timeZone, client) {
       bindings = bindings == null ? [] : [].concat(bindings);
       let index = 0;
-      return sql.replace(/\\?\?/g, (match3) => {
-        if (match3 === "\\?") {
+      return sql.replace(/\\?\?/g, (match2) => {
+        if (match2 === "\\?") {
           return "?";
         }
         if (index === bindings.length) {
-          return match3;
+          return match2;
         }
         const value = bindings[index++];
         return client._escapeBinding(value, { timeZone });
@@ -6576,8 +6576,8 @@ var require_stringToPath = __commonJS({
       if (string.charCodeAt(0) === 46) {
         result.push("");
       }
-      string.replace(rePropName, function(match3, number, quote, subString) {
-        result.push(quote ? subString.replace(reEscapeChar, "$1") : number || match3);
+      string.replace(rePropName, function(match2, number, quote, subString) {
+        result.push(quote ? subString.replace(reEscapeChar, "$1") : number || match2);
       });
       return result;
     });
@@ -8057,11 +8057,11 @@ var require_querybuilder = __commonJS({
       }
       // Adds a raw `where` clause to the query.
       whereRaw(sql, bindings) {
-        const raw3 = sql.isRawInstance ? sql : this.client.raw(sql, bindings);
+        const raw2 = sql.isRawInstance ? sql : this.client.raw(sql, bindings);
         this._statements.push({
           grouping: "where",
           type: "whereRaw",
-          value: raw3,
+          value: raw2,
           not: this._not(),
           bool: this._bool()
         });
@@ -8227,11 +8227,11 @@ var require_querybuilder = __commonJS({
       }
       // Adds a raw `group by` clause to the query.
       groupByRaw(sql, bindings) {
-        const raw3 = sql.isRawInstance ? sql : this.client.raw(sql, bindings);
+        const raw2 = sql.isRawInstance ? sql : this.client.raw(sql, bindings);
         this._statements.push({
           grouping: "group",
           type: "groupByRaw",
-          value: raw3
+          value: raw2
         });
         return this;
       }
@@ -8273,11 +8273,11 @@ var require_querybuilder = __commonJS({
       }
       // Add a raw `order by` clause to the query.
       orderByRaw(sql, bindings) {
-        const raw3 = sql.isRawInstance ? sql : this.client.raw(sql, bindings);
+        const raw2 = sql.isRawInstance ? sql : this.client.raw(sql, bindings);
         this._statements.push({
           grouping: "order",
           type: "orderByRaw",
-          value: raw3
+          value: raw2
         });
         return this;
       }
@@ -8456,11 +8456,11 @@ var require_querybuilder = __commonJS({
       }
       // Adds a raw `having` clause to the query.
       havingRaw(sql, bindings) {
-        const raw3 = sql.isRawInstance ? sql : this.client.raw(sql, bindings);
+        const raw2 = sql.isRawInstance ? sql : this.client.raw(sql, bindings);
         this._statements.push({
           grouping: "having",
           type: "havingRaw",
-          value: raw3,
+          value: raw2,
           bool: this._bool(),
           not: this._not()
         });
@@ -8788,8 +8788,8 @@ var require_querybuilder = __commonJS({
         return this;
       }
       fromRaw(sql, bindings) {
-        const raw3 = sql.isRawInstance ? sql : this.client.raw(sql, bindings);
-        return this.from(raw3);
+        const raw2 = sql.isRawInstance ? sql : this.client.raw(sql, bindings);
+        return this.from(raw2);
       }
       // Passes query to provided callback function, useful for e.g. composing
       // domain-specific helpers
@@ -8955,23 +8955,23 @@ var require_querybuilder = __commonJS({
           analytic = new Analytic(method, schema, alias);
           second.call(analytic, analytic);
         } else if (second.isRawInstance) {
-          const raw3 = second;
+          const raw2 = second;
           analytic = {
             grouping: "columns",
             type: "analytic",
             method,
-            raw: raw3,
+            raw: raw2,
             alias
           };
         } else {
-          const order3 = !Array.isArray(second) ? [second] : second;
+          const order2 = !Array.isArray(second) ? [second] : second;
           let partitions = third || [];
           partitions = !Array.isArray(partitions) ? [partitions] : partitions;
           analytic = {
             grouping: "columns",
             type: "analytic",
             method,
-            order: order3,
+            order: order2,
             alias,
             partitions
           };
@@ -9341,8 +9341,8 @@ var require_wrappingFormatter = __commonJS({
     }
     __name(columnize, "columnize");
     function wrap(value, isParameter, builder, client, bindingHolder) {
-      const raw3 = unwrapRaw(value, isParameter, builder, client, bindingHolder);
-      if (raw3) return raw3;
+      const raw2 = unwrapRaw(value, isParameter, builder, client, bindingHolder);
+      if (raw2) return raw2;
       switch (typeof value) {
         case "function":
           return outputQuery(
@@ -9388,8 +9388,8 @@ var require_wrappingFormatter = __commonJS({
     }
     __name(unwrapRaw, "unwrapRaw");
     function operator(value, builder, client, bindingsHolder) {
-      const raw3 = unwrapRaw(value, void 0, builder, client, bindingsHolder);
-      if (raw3) return raw3;
+      const raw2 = unwrapRaw(value, void 0, builder, client, bindingsHolder);
+      if (raw2) return raw2;
       const operator2 = operators[(value || "").toLowerCase()];
       if (!operator2) {
         throw new TypeError(`The operator "${value}" is not permitted`);
@@ -9496,8 +9496,8 @@ var require_wrappingFormatter = __commonJS({
     }
     __name(rawOrFn, "rawOrFn");
     function direction(value, builder, client, bindingsHolder) {
-      const raw3 = unwrapRaw(value, void 0, builder, client, bindingsHolder);
-      if (raw3) return raw3;
+      const raw2 = unwrapRaw(value, void 0, builder, client, bindingsHolder);
+      if (raw2) return raw2;
       return orderBys.indexOf((value || "").toLowerCase()) !== -1 ? value : "asc";
     }
     __name(direction, "direction");
@@ -9520,20 +9520,20 @@ var require_rawFormatter = __commonJS({
   "node_modules/knex/lib/formatter/rawFormatter.js"(exports, module) {
     init_modules_watch_stub();
     var { columnize } = require_wrappingFormatter();
-    function replaceRawArrBindings(raw3, client) {
+    function replaceRawArrBindings(raw2, client) {
       const bindingsHolder = {
         bindings: []
       };
-      const builder = raw3;
-      const expectedBindings = raw3.bindings.length;
-      const values = raw3.bindings;
+      const builder = raw2;
+      const expectedBindings = raw2.bindings.length;
+      const values = raw2.bindings;
       let index = 0;
-      const sql = raw3.sql.replace(/\\?\?\??/g, function(match3) {
-        if (match3 === "\\?") {
-          return match3;
+      const sql = raw2.sql.replace(/\\?\?\??/g, function(match2) {
+        if (match2 === "\\?") {
+          return match2;
         }
         const value = values[index++];
-        if (match3 === "??") {
+        if (match2 === "??") {
           return columnize(value, builder, client, bindingsHolder);
         }
         return client.parameter(value, builder, bindingsHolder);
@@ -9548,34 +9548,34 @@ var require_rawFormatter = __commonJS({
       };
     }
     __name(replaceRawArrBindings, "replaceRawArrBindings");
-    function replaceKeyBindings(raw3, client) {
+    function replaceKeyBindings(raw2, client) {
       const bindingsHolder = {
         bindings: []
       };
-      const builder = raw3;
-      const values = raw3.bindings;
+      const builder = raw2;
+      const values = raw2.bindings;
       const regex = /\\?(:(\w+):(?=::)|:(\w+):(?!:)|:(\w+))/g;
-      const sql = raw3.sql.replace(regex, function(match3, p1, p2, p3, p4) {
-        if (match3 !== p1) {
+      const sql = raw2.sql.replace(regex, function(match2, p1, p2, p3, p4) {
+        if (match2 !== p1) {
           return p1;
         }
         const part = p2 || p3 || p4;
-        const key = match3.trim();
+        const key = match2.trim();
         const isIdentifier = key[key.length - 1] === ":";
         const value = values[part];
         if (value === void 0) {
           if (Object.prototype.hasOwnProperty.call(values, part)) {
             bindingsHolder.bindings.push(value);
           }
-          return match3;
+          return match2;
         }
         if (isIdentifier) {
-          return match3.replace(
+          return match2.replace(
             p1,
             columnize(value, builder, client, bindingsHolder)
           );
         }
-        return match3.replace(p1, client.parameter(value, builder, bindingsHolder));
+        return match2.replace(p1, client.parameter(value, builder, bindingsHolder));
       });
       return {
         method: "raw",
@@ -10940,10 +10940,10 @@ var require_querycompiler = __commonJS({
             }).join(", ") + " ";
           }
           sql += "order by ";
-          sql += map(stmt.order, function(order3) {
-            if (isString(order3)) {
-              return self2.formatter.columnize(order3);
-            } else return self2.formatter.columnize(order3.column) + (order3.order ? " " + order3.order : "");
+          sql += map(stmt.order, function(order2) {
+            if (isString(order2)) {
+              return self2.formatter.columnize(order2);
+            } else return self2.formatter.columnize(order2.column) + (order2.order ? " " + order2.order : "");
           }).join(", ");
         }
         sql += ")";
@@ -15225,7 +15225,7 @@ var require_parser = __commonJS({
           constraintName,
           t({ text: "PRIMARY" }, (v) => null),
           t({ text: "KEY" }, (v) => null),
-          order3,
+          order2,
           conflictClause,
           autoincrement
         ],
@@ -15584,7 +15584,7 @@ var require_parser = __commonJS({
         [
           s([identifier], (v) => ({ name: v[0], expression: false })),
           collation,
-          order3
+          order2
         ],
         (v) => Object.assign({}, ...v.filter((x) => x !== null))
       )(ctx);
@@ -15595,7 +15595,7 @@ var require_parser = __commonJS({
         [
           s([indexedExpression], (v) => ({ name: v[0], expression: true })),
           collation,
-          order3
+          order2
         ],
         (v) => Object.assign({}, ...v.filter((x) => x !== null))
       )(ctx);
@@ -15608,12 +15608,12 @@ var require_parser = __commonJS({
       )(ctx);
     }
     __name(collation, "collation");
-    function order3(ctx) {
+    function order2(ctx) {
       return a([t({ text: "ASC" }), t({ text: "DESC" }), e], (v) => ({
         order: v ? v.toUpperCase() : null
       }))(ctx);
     }
-    __name(order3, "order");
+    __name(order2, "order");
     function indexedExpression(ctx) {
       return m(
         a([
@@ -15768,7 +15768,7 @@ var require_compiler2 = __commonJS({
     }
     __name(columnConstraintList, "columnConstraintList");
     function primaryColumnConstraint(ast, wrap) {
-      return ast.primary !== null ? ` ${constraintName(ast.primary, wrap)}PRIMARY KEY${order3(
+      return ast.primary !== null ? ` ${constraintName(ast.primary, wrap)}PRIMARY KEY${order2(
         ast.primary,
         wrap
       )}${conflictClause(ast.primary, wrap)}${autoincrement(ast.primary, wrap)}` : "";
@@ -15957,14 +15957,14 @@ var require_compiler2 = __commonJS({
     }
     __name(indexedColumnList, "indexedColumnList");
     function indexedColumn(ast, wrap) {
-      return `${identifier(ast.name, wrap)}${collation(ast, wrap)}${order3(
+      return `${identifier(ast.name, wrap)}${collation(ast, wrap)}${order2(
         ast,
         wrap
       )}`;
     }
     __name(indexedColumn, "indexedColumn");
     function indexedColumnExpression(ast, wrap) {
-      return `${indexedExpression(ast.name, wrap)}${collation(ast, wrap)}${order3(
+      return `${indexedExpression(ast.name, wrap)}${collation(ast, wrap)}${order2(
         ast,
         wrap
       )}`;
@@ -15974,10 +15974,10 @@ var require_compiler2 = __commonJS({
       return ast.collation !== null ? ` COLLATE ${ast.collation}` : "";
     }
     __name(collation, "collation");
-    function order3(ast, wrap) {
+    function order2(ast, wrap) {
       return ast.order !== null ? ` ${ast.order}` : "";
     }
-    __name(order3, "order");
+    __name(order2, "order");
     function indexedExpression(ast, wrap) {
       return expression(ast, wrap);
     }
@@ -17741,7 +17741,7 @@ var require_postgres = __commonJS({
       // is \? (e.g. knex.raw("\\?") since javascript requires '\' to be escaped too...)
       positionBindings(sql) {
         let questionCount = 0;
-        return sql.replace(/(\\*)(\?)/g, function(match3, escapes) {
+        return sql.replace(/(\\*)(\?)/g, function(match2, escapes) {
           if (escapes.length % 2) {
             return "?";
           } else {
@@ -18580,11 +18580,11 @@ var require_mssql_querycompiler = __commonJS({
         const updates = this._prepUpdate(this.single.update);
         const join = this.join();
         const where = this.where();
-        const order3 = this.order();
+        const order2 = this.order();
         const { returning } = this.single;
         const declaredTemp = this._buildTempTable(returning);
         return {
-          sql: withSQL + declaredTemp + `update ${top ? top + " " : ""}${this.tableName} set ` + updates.join(", ") + (returning ? ` ${this._returning("update", returning, true)}` : "") + (join ? ` from ${this.tableName} ${join}` : "") + (where ? ` ${where}` : "") + (order3 ? ` ${order3}` : "") + (!returning ? this._returning("rowcount", "@@rowcount") : this._buildReturningSelect(returning)),
+          sql: withSQL + declaredTemp + `update ${top ? top + " " : ""}${this.tableName} set ` + updates.join(", ") + (returning ? ` ${this._returning("update", returning, true)}` : "") + (join ? ` from ${this.tableName} ${join}` : "") + (where ? ` ${where}` : "") + (order2 ? ` ${order2}` : "") + (!returning ? this._returning("rowcount", "@@rowcount") : this._buildReturningSelect(returning)),
           returning: returning || "@@rowcount"
         };
       }
@@ -18606,10 +18606,10 @@ var require_mssql_querycompiler = __commonJS({
         const updates = this._prepUpdate(this.single.update);
         const join = this.join();
         const where = this.where();
-        const order3 = this.order();
+        const order2 = this.order();
         const { returning } = this.single;
         return {
-          sql: withSQL + `update ${top ? top + " " : ""}${this.tableName} set ` + updates.join(", ") + (returning ? ` ${this._returning("update", returning)}` : "") + (join ? ` from ${this.tableName} ${join}` : "") + (where ? ` ${where}` : "") + (order3 ? ` ${order3}` : "") + (!returning ? this._returning("rowcount", "@@rowcount") : ""),
+          sql: withSQL + `update ${top ? top + " " : ""}${this.tableName} set ` + updates.join(", ") + (returning ? ` ${this._returning("update", returning)}` : "") + (join ? ` from ${this.tableName} ${join}` : "") + (where ? ` ${where}` : "") + (order2 ? ` ${order2}` : "") + (!returning ? this._returning("rowcount", "@@rowcount") : ""),
           returning: returning || "@@rowcount"
         };
       }
@@ -19604,8 +19604,8 @@ var require_mssql = __commonJS({
       // Position the bindings for the query.
       positionBindings(sql) {
         let questionCount = -1;
-        return sql.replace(/\\?\?/g, (match3) => {
-          if (match3 === "\\?") {
+        return sql.replace(/\\?\?/g, (match2) => {
+          if (match2 === "\\?") {
             return "?";
           }
           questionCount += 1;
@@ -20040,9 +20040,9 @@ var require_mysql_querycompiler = __commonJS({
         const join = this.join();
         const updates = this._prepUpdate(this.single.update);
         const where = this.where();
-        const order3 = this.order();
+        const order2 = this.order();
         const limit = this.limit();
-        return (comments === "" ? "" : comments + " ") + withSQL + `update ${this.tableName}` + (join ? ` ${join}` : "") + " set " + updates.join(", ") + (where ? ` ${where}` : "") + (order3 ? ` ${order3}` : "") + (limit ? ` ${limit}` : "");
+        return (comments === "" ? "" : comments + " ") + withSQL + `update ${this.tableName}` + (join ? ` ${join}` : "") + " set " + updates.join(", ") + (where ? ` ${where}` : "") + (order2 ? ` ${order2}` : "") + (limit ? ` ${limit}` : "");
       }
       forUpdate() {
         return "for update";
@@ -24424,16 +24424,16 @@ var splitPath = /* @__PURE__ */ __name((path) => {
   if (paths[0] === "") paths.shift();
   return paths;
 }, "splitPath");
-var splitRoutingPath = /* @__PURE__ */ __name((routePath3) => {
-  const { groups, path } = extractGroupsFromPath(routePath3);
+var splitRoutingPath = /* @__PURE__ */ __name((routePath2) => {
+  const { groups, path } = extractGroupsFromPath(routePath2);
   const paths = splitPath(path);
   return replaceGroupMarks(paths, groups);
 }, "splitRoutingPath");
 var extractGroupsFromPath = /* @__PURE__ */ __name((path) => {
   const groups = [];
-  path = path.replace(/\{[^}]+\}/g, (match3, index) => {
+  path = path.replace(/\{[^}]+\}/g, (match2, index) => {
     const mark = `@${index}`;
-    groups.push([mark, match3]);
+    groups.push([mark, match2]);
     return mark;
   });
   return {
@@ -24454,26 +24454,26 @@ var replaceGroupMarks = /* @__PURE__ */ __name((paths, groups) => {
 var patternCache = {};
 var getPattern = /* @__PURE__ */ __name((label, next) => {
   if (label === "*") return "*";
-  const match3 = label.match(/^\:([^\{\}]+)(?:\{(.+)\})?$/);
-  if (match3) {
+  const match2 = label.match(/^\:([^\{\}]+)(?:\{(.+)\})?$/);
+  if (match2) {
     const cacheKey = `${label}#${next}`;
     if (!patternCache[cacheKey]) {
-      if (match3[2]) patternCache[cacheKey] = next === "" ? [
+      if (match2[2]) patternCache[cacheKey] = next === "" ? [
         cacheKey,
-        match3[1],
-        new RegExp(`^(?:${match3[2]})(?=/$)`)
+        match2[1],
+        new RegExp(`^(?:${match2[2]})(?=/$)`)
       ] : next && next[0] !== ":" && next[0] !== "*" ? [
         cacheKey,
-        match3[1],
-        new RegExp(`^(?:${match3[2]})(?=/${next})`)
+        match2[1],
+        new RegExp(`^(?:${match2[2]})(?=/${next})`)
       ] : [
         label,
-        match3[1],
-        new RegExp(`^(?:${match3[2]})$`)
+        match2[1],
+        new RegExp(`^(?:${match2[2]})$`)
       ];
       else patternCache[cacheKey] = [
         label,
-        match3[1],
+        match2[1],
         true
       ];
     }
@@ -24485,11 +24485,11 @@ var tryDecode = /* @__PURE__ */ __name((str, decoder) => {
   try {
     return decoder(str);
   } catch {
-    return str.replace(/(?:%[0-9A-Fa-f]{2})+/g, (match3) => {
+    return str.replace(/(?:%[0-9A-Fa-f]{2})+/g, (match2) => {
       try {
-        return decoder(match3);
+        return decoder(match2);
       } catch {
-        return match3;
+        return match2;
       }
     });
   }
@@ -24684,15 +24684,15 @@ var HonoRequest = class {
     return parseBody(this, options);
   }
   #cachedBody = /* @__PURE__ */ __name((key) => {
-    const { bodyCache, raw: raw3 } = this;
+    const { bodyCache, raw: raw2 } = this;
     const cachedBody = bodyCache[key];
     if (cachedBody) return cachedBody;
     for (const anyCachedKey in bodyCache) return bodyCache[anyCachedKey].then((body) => {
       if (anyCachedKey === "json") body = JSON.stringify(body);
-      const contentType = anyCachedKey === "formData" ? void 0 : raw3.headers.get("content-type");
+      const contentType = anyCachedKey === "formData" ? void 0 : raw2.headers.get("content-type");
       return new Response(body, { headers: contentType ? { "Content-Type": contentType } : void 0 })[key]();
     });
-    return bodyCache[key] = raw3[key]();
+    return bodyCache[key] = raw2[key]();
   }, "#cachedBody");
   /**
   * `.json()` can parse Request body of type `application/json`
@@ -24919,15 +24919,15 @@ var stringBufferToString = /* @__PURE__ */ __name(async (buffer, callbacks) => {
   return raw(str, callbacks);
 }, "stringBufferToString");
 var escapeToBuffer = /* @__PURE__ */ __name((str, buffer) => {
-  const match3 = str.search(escapeRe);
-  if (match3 === -1) {
+  const match2 = str.search(escapeRe);
+  if (match2 === -1) {
     buffer[0] += str;
     return;
   }
   let escape;
   let index;
   let lastIndex = 0;
-  for (index = match3; index < str.length; index++) {
+  for (index = match2; index < str.length; index++) {
     switch (str.charCodeAt(index)) {
       case 34:
         escape = "&quot;";
@@ -25321,9 +25321,9 @@ var Context = class {
   json = /* @__PURE__ */ __name((object, arg, headers) => {
     return this.#newResponse(JSON.stringify(object), arg, setDefaultContentType("application/json", headers));
   }, "json");
-  html = /* @__PURE__ */ __name((html3, arg, headers) => {
-    const res = /* @__PURE__ */ __name((html4) => this.#newResponse(html4, arg, setDefaultContentType("text/html; charset=UTF-8", headers)), "res");
-    return typeof html3 === "object" ? resolveCallback(html3, HtmlEscapedCallbackPhase.Stringify, false, {}).then(res) : res(html3);
+  html = /* @__PURE__ */ __name((html2, arg, headers) => {
+    const res = /* @__PURE__ */ __name((html3) => this.#newResponse(html3, arg, setDefaultContentType("text/html; charset=UTF-8", headers)), "res");
+    return typeof html2 === "object" ? resolveCallback(html2, HtmlEscapedCallbackPhase.Stringify, false, {}).then(res) : res(html2);
   }, "html");
   /**
   * `.redirect()` can Redirect, default status code is 302.
@@ -25436,18 +25436,18 @@ var countTrailingSlashes = /* @__PURE__ */ __name((path) => {
   while (index > 0 && path.charCodeAt(index - 1) === 47) index--;
   return path.length - index;
 }, "countTrailingSlashes");
-var getPathPrefixLength = /* @__PURE__ */ __name((c, pathPrefix, routePath3) => {
+var getPathPrefixLength = /* @__PURE__ */ __name((c, pathPrefix, routePath2) => {
   if (!/[:*]/.test(pathPrefix)) return pathPrefix.length;
   const path = c.req.path;
   const matchResult = c.req[GET_MATCH_RESULT];
   const paramNames = /* @__PURE__ */ new Set();
   let length = 0;
   for (const part of splitRoutingPath(pathPrefix)) {
-    if (part[0] === ":" && part.endsWith("}?")) throw new Error(`mount(): Optional regular expression parameters are not supported in "${routePath3}".`);
+    if (part[0] === ":" && part.endsWith("}?")) throw new Error(`mount(): Optional regular expression parameters are not supported in "${routePath2}".`);
     const pattern = getPattern(part);
     if (pattern && pattern !== "*") {
       const name = pattern[1];
-      if (paramNames.has(name)) throw new Error(`mount(): Duplicate path parameter "${name}" in "${routePath3}".`);
+      if (paramNames.has(name)) throw new Error(`mount(): Duplicate path parameter "${name}" in "${routePath2}".`);
       paramNames.add(name);
     }
     if (pattern && pattern !== "*" && pattern[2] !== true) {
@@ -25460,9 +25460,9 @@ var getPathPrefixLength = /* @__PURE__ */ __name((c, pathPrefix, routePath3) => 
   }
   return length;
 }, "getPathPrefixLength");
-var createMountedRequest = /* @__PURE__ */ __name((c, pathPrefix, routePath3) => {
-  if (/[^/]\*$/.test(routePath3)) throw new Error(`mount(): Wildcard must follow "/" in "${routePath3}".`);
-  const prefixLength = getPathPrefixLength(c, pathPrefix, routePath3);
+var createMountedRequest = /* @__PURE__ */ __name((c, pathPrefix, routePath2) => {
+  if (/[^/]\*$/.test(routePath2)) throw new Error(`mount(): Wildcard must follow "/" in "${routePath2}".`);
+  const prefixLength = getPathPrefixLength(c, pathPrefix, routePath2);
   const path = c.req.path.slice(prefixLength) || "/";
   if (prefixLength > c.req.path.length || path[0] !== "/" || /\/(?:\.|%2e){1,2}(?:\/|$)/i.test(path)) throw new HTTPException(400, { message: "Invalid mounted path" });
   const rawUrl = c.req.raw.url;
@@ -25844,17 +25844,17 @@ init_modules_watch_stub();
 var emptyParam = [];
 function match(method, path) {
   const matchers = this.buildAllMatchers();
-  const match3 = /* @__PURE__ */ __name(((method2, path2) => {
+  const match2 = /* @__PURE__ */ __name(((method2, path2) => {
     const matcher = matchers[method2] || matchers["ALL"];
     const staticMatch = matcher[2][path2];
     if (staticMatch) return staticMatch;
-    const match4 = path2.match(matcher[0]);
-    if (!match4) return [[], emptyParam];
-    const index = match4.indexOf("", 1);
-    return [matcher[1][index], match4];
+    const match3 = path2.match(matcher[0]);
+    if (!match3) return [[], emptyParam];
+    const index = match3.indexOf("", 1);
+    return [matcher[1][index], match3];
   }), "match");
-  this.match = match3;
-  return match3(method, path);
+  this.match = match2;
+  return match2(method, path);
 }
 __name(match, "match");
 
@@ -26451,7 +26451,7 @@ function getCSPDirectives(contentSecurityPolicy, headerName) {
         });
       }
     });
-    resultValues.push(directive.replace(/[A-Z]+(?![a-z])|[A-Z]/g, (match3, offset) => offset ? "-" + match3.toLowerCase() : match3.toLowerCase()), ...valueArray.flatMap((value2) => [" ", value2]), "; ");
+    resultValues.push(directive.replace(/[A-Z]+(?![a-z])|[A-Z]/g, (match2, offset) => offset ? "-" + match2.toLowerCase() : match2.toLowerCase()), ...valueArray.flatMap((value2) => [" ", value2]), "; ");
   }
   resultValues.pop();
   return callbacks.length === 0 ? [void 0, resultValues.join("")] : [(ctx, headersToSet) => headersToSet.map((values) => {
@@ -26635,2052 +26635,7 @@ var trimTrailingSlash = /* @__PURE__ */ __name((options) => {
 // routes/account.ts
 init_modules_watch_stub();
 
-// node_modules/@hono/hono/dist/index.js
-init_modules_watch_stub();
-
-// node_modules/@hono/hono/dist/context.js
-init_modules_watch_stub();
-
-// node_modules/@hono/hono/dist/request.js
-init_modules_watch_stub();
-
-// node_modules/@hono/hono/dist/http-exception.js
-init_modules_watch_stub();
-var HTTPException2 = class extends Error {
-  static {
-    __name(this, "HTTPException");
-  }
-  res;
-  status;
-  /**
-  * Creates an instance of `HTTPException`.
-  * @param status - HTTP status code for the exception. Defaults to 500.
-  * @param options - Additional options for the exception.
-  */
-  constructor(status = 500, options) {
-    super(options?.message, { cause: options?.cause });
-    this.res = options?.res;
-    this.status = status;
-  }
-  /**
-  * Returns the response object associated with the exception.
-  * If a response object is not provided, a new response is created with the error message and status code.
-  * @returns The response object.
-  */
-  getResponse() {
-    if (this.res) return new Response(this.res.body, {
-      status: this.status,
-      headers: this.res.headers
-    });
-    return new Response(this.message, { status: this.status });
-  }
-};
-
-// node_modules/@hono/hono/dist/request/constants.js
-init_modules_watch_stub();
-var GET_MATCH_RESULT2 = /* @__PURE__ */ Symbol();
-
-// node_modules/@hono/hono/dist/utils/body.js
-init_modules_watch_stub();
-
-// node_modules/@hono/hono/dist/utils/buffer.js
-init_modules_watch_stub();
-
-// node_modules/@hono/hono/dist/utils/crypto.js
-init_modules_watch_stub();
-
-// node_modules/@hono/hono/dist/utils/buffer.js
-var bufferToFormData2 = /* @__PURE__ */ __name((arrayBuffer, contentType) => {
-  return new Response(arrayBuffer, { headers: { "Content-Type": contentType.replace(/^[^;]+/, (mediaType) => mediaType.toLowerCase()) } }).formData();
-}, "bufferToFormData");
-
-// node_modules/@hono/hono/dist/utils/body.js
-var MAX_NESTED_OBJECTS2 = 1e4;
-var isRawRequest2 = /* @__PURE__ */ __name((request) => "headers" in request, "isRawRequest");
-var parseBody2 = /* @__PURE__ */ __name(async (request, options = /* @__PURE__ */ Object.create(null)) => {
-  const { all = false, dot = false } = options;
-  const mediaType = (isRawRequest2(request) ? request.headers : request.raw.headers).get("Content-Type")?.split(";")[0].trim().toLowerCase();
-  if (mediaType === "multipart/form-data" || mediaType === "application/x-www-form-urlencoded") return parseFormData2(request, {
-    all,
-    dot
-  });
-  return {};
-}, "parseBody");
-async function parseFormData2(request, options) {
-  if (!isRawRequest2(request) && request.bodyCache.formData) return convertFormDataToBodyData2(await request.bodyCache.formData, options);
-  const headers = isRawRequest2(request) ? request.headers : request.raw.headers;
-  const arrayBuffer = await request.arrayBuffer();
-  const formDataPromise = bufferToFormData2(arrayBuffer, headers.get("Content-Type") || "");
-  if (!isRawRequest2(request)) request.bodyCache.formData = formDataPromise;
-  const formData = await formDataPromise;
-  if (formData) return convertFormDataToBodyData2(formData, options);
-  return {};
-}
-__name(parseFormData2, "parseFormData");
-function convertFormDataToBodyData2(formData, options) {
-  const form = /* @__PURE__ */ Object.create(null);
-  const nestingState = { count: 0 };
-  formData.forEach((value, key) => {
-    if (!(options.all || key.endsWith("[]"))) form[key] = value;
-    else handleParsingAllValues2(form, key, value);
-  });
-  if (options.dot) Object.entries(form).forEach(([key, value]) => {
-    if (key.includes(".")) {
-      handleParsingNestedValues2(form, key, value, nestingState);
-      delete form[key];
-    }
-  });
-  return form;
-}
-__name(convertFormDataToBodyData2, "convertFormDataToBodyData");
-var handleParsingAllValues2 = /* @__PURE__ */ __name((form, key, value) => {
-  if (form[key] !== void 0) {
-    if (Array.isArray(form[key])) form[key].push(value);
-    else form[key] = [form[key], value];
-  } else if (!key.endsWith("[]")) form[key] = value;
-  else form[key] = [value];
-}, "handleParsingAllValues");
-var handleParsingNestedValues2 = /* @__PURE__ */ __name((form, key, value, state) => {
-  if (/(?:^|\.)(?:__proto__|constructor\.prototype)\./.test(key)) return;
-  let nestedForm = form;
-  const keys = key.split(".", 34);
-  if (keys.length > 33) throwNestingLimitExceeded2();
-  keys.forEach((key2, index) => {
-    if (index === keys.length - 1) nestedForm[key2] = value;
-    else {
-      if (!nestedForm[key2] || typeof nestedForm[key2] !== "object" || Array.isArray(nestedForm[key2]) || nestedForm[key2] instanceof File) {
-        if (state.count++ >= MAX_NESTED_OBJECTS2) throwNestingLimitExceeded2();
-        nestedForm[key2] = /* @__PURE__ */ Object.create(null);
-      }
-      nestedForm = nestedForm[key2];
-    }
-  });
-}, "handleParsingNestedValues");
-var throwNestingLimitExceeded2 = /* @__PURE__ */ __name(() => {
-  throw new Error("Nesting limit exceeded");
-}, "throwNestingLimitExceeded");
-
-// node_modules/@hono/hono/dist/utils/url.js
-init_modules_watch_stub();
-var splitPath2 = /* @__PURE__ */ __name((path) => {
-  const paths = path.split("/");
-  if (paths[0] === "") paths.shift();
-  return paths;
-}, "splitPath");
-var splitRoutingPath2 = /* @__PURE__ */ __name((routePath3) => {
-  const { groups, path } = extractGroupsFromPath2(routePath3);
-  const paths = splitPath2(path);
-  return replaceGroupMarks2(paths, groups);
-}, "splitRoutingPath");
-var extractGroupsFromPath2 = /* @__PURE__ */ __name((path) => {
-  const groups = [];
-  path = path.replace(/\{[^}]+\}/g, (match3, index) => {
-    const mark = `@${index}`;
-    groups.push([mark, match3]);
-    return mark;
-  });
-  return {
-    groups,
-    path
-  };
-}, "extractGroupsFromPath");
-var replaceGroupMarks2 = /* @__PURE__ */ __name((paths, groups) => {
-  for (let i = groups.length - 1; i >= 0; i--) {
-    const [mark] = groups[i];
-    for (let j = paths.length - 1; j >= 0; j--) if (paths[j].includes(mark)) {
-      paths[j] = paths[j].replace(mark, groups[i][1]);
-      break;
-    }
-  }
-  return paths;
-}, "replaceGroupMarks");
-var patternCache2 = {};
-var getPattern2 = /* @__PURE__ */ __name((label, next) => {
-  if (label === "*") return "*";
-  const match3 = label.match(/^\:([^\{\}]+)(?:\{(.+)\})?$/);
-  if (match3) {
-    const cacheKey = `${label}#${next}`;
-    if (!patternCache2[cacheKey]) {
-      if (match3[2]) patternCache2[cacheKey] = next === "" ? [
-        cacheKey,
-        match3[1],
-        new RegExp(`^(?:${match3[2]})(?=/$)`)
-      ] : next && next[0] !== ":" && next[0] !== "*" ? [
-        cacheKey,
-        match3[1],
-        new RegExp(`^(?:${match3[2]})(?=/${next})`)
-      ] : [
-        label,
-        match3[1],
-        new RegExp(`^(?:${match3[2]})$`)
-      ];
-      else patternCache2[cacheKey] = [
-        label,
-        match3[1],
-        true
-      ];
-    }
-    return patternCache2[cacheKey];
-  }
-  return null;
-}, "getPattern");
-var tryDecode2 = /* @__PURE__ */ __name((str, decoder) => {
-  try {
-    return decoder(str);
-  } catch {
-    return str.replace(/(?:%[0-9A-Fa-f]{2})+/g, (match3) => {
-      try {
-        return decoder(match3);
-      } catch {
-        return match3;
-      }
-    });
-  }
-}, "tryDecode");
-var decodeURIWithPreservedPercent2 = /* @__PURE__ */ __name((value) => decodeURI(value.includes("%25") ? value.replace(/%25/g, "%2525") : value), "decodeURIWithPreservedPercent");
-var getPath2 = /* @__PURE__ */ __name((request) => {
-  const url = request.url;
-  const start = url.charCodeAt(0) === 47 ? 0 : url.indexOf("/", url.indexOf(":") + 4);
-  let i = start;
-  for (; i < url.length; i++) {
-    const charCode = url.charCodeAt(i);
-    if (charCode === 37) {
-      const queryIndex = url.indexOf("?", i);
-      const hashIndex = url.indexOf("#", i);
-      const end = queryIndex === -1 ? hashIndex === -1 ? void 0 : hashIndex : hashIndex === -1 ? queryIndex : Math.min(queryIndex, hashIndex);
-      const path = url.slice(start, end);
-      const decoded = tryDecode2(path, decodeURIWithPreservedPercent2);
-      if (/%(?![0-9A-Fa-f]{2})/.test(path)) {
-        const rewritten = new URL("http://localhost");
-        rewritten.pathname = decoded.replace(/[\\\t\n\r]/g, encodeURIComponent);
-        if (tryDecode2(rewritten.pathname, decodeURIWithPreservedPercent2) !== decoded) return tryDecode2(path.replace(/%(?![0-9A-Fa-f]{2})/g, "%25"), decodeURIWithPreservedPercent2);
-      }
-      return decoded;
-    } else if (charCode === 63 || charCode === 35) break;
-  }
-  return url.slice(start, i);
-}, "getPath");
-var getPathNoStrict2 = /* @__PURE__ */ __name((request) => {
-  const result = getPath2(request);
-  return result.length > 1 && result.at(-1) === "/" ? result.slice(0, -1) : result;
-}, "getPathNoStrict");
-var mergePath2 = /* @__PURE__ */ __name((base, sub, ...rest) => {
-  if (rest.length) sub = mergePath2(sub, ...rest);
-  return `${base?.[0] === "/" ? "" : "/"}${base}${sub === "/" ? "" : `${base?.at(-1) === "/" ? "" : "/"}${sub?.[0] === "/" ? sub.slice(1) : sub}`}`;
-}, "mergePath");
-var checkOptionalParameter2 = /* @__PURE__ */ __name((path) => {
-  if (path.charCodeAt(path.length - 1) !== 63 || !path.includes(":")) return null;
-  const segments = path.split("/");
-  const results = [];
-  let basePath = "";
-  segments.forEach((segment) => {
-    if (segment !== "" && !/\:/.test(segment)) basePath += "/" + segment;
-    else if (/\:/.test(segment)) {
-      if (segment.charCodeAt(segment.length - 1) === 63) {
-        if (results.length === 0 && basePath === "") results.push("/");
-        else results.push(basePath);
-        const optionalSegment = segment.slice(0, -1);
-        basePath += "/" + optionalSegment;
-        results.push(basePath);
-      } else basePath += "/" + segment;
-    }
-  });
-  return results.filter((v, i, a) => a.indexOf(v) === i);
-}, "checkOptionalParameter");
-var tryDecodeURIComponent2 = /* @__PURE__ */ __name((str) => str.indexOf("%") !== -1 ? tryDecode2(str, decodeURIComponent_2) : str, "tryDecodeURIComponent");
-var _decodeURI2 = /* @__PURE__ */ __name((value) => {
-  if (value.indexOf("+") !== -1) value = value.replace(/\+/g, " ");
-  return tryDecodeURIComponent2(value);
-}, "_decodeURI");
-var _getQueryParam2 = /* @__PURE__ */ __name((url, key, multiple) => {
-  const hashIndex = url.indexOf("#", 8);
-  if (hashIndex !== -1) url = url.slice(0, hashIndex);
-  let encoded;
-  if (!multiple && key && !/[%+&=]/.test(key)) {
-    const queryIndex = url.indexOf("?", 8);
-    let keyIndex2 = queryIndex;
-    if (keyIndex2 === -1) return;
-    if (!url.startsWith(key, keyIndex2 + 1)) keyIndex2 = url.indexOf(`&${key}`, keyIndex2 + 1);
-    while (keyIndex2 !== -1) {
-      const trailingKeyCode = url.charCodeAt(keyIndex2 + key.length + 1);
-      if (trailingKeyCode === 61 || trailingKeyCode === 38 || isNaN(trailingKeyCode)) {
-        if (keyIndex2 > queryIndex && /(?:^|&)[^=&]*[%+]/.test(url.slice(queryIndex + 1, keyIndex2))) break;
-        if (trailingKeyCode === 61) {
-          const valueIndex = keyIndex2 + key.length + 2;
-          const endIndex = url.indexOf("&", valueIndex);
-          return _decodeURI2(url.slice(valueIndex, endIndex === -1 ? void 0 : endIndex));
-        }
-        return "";
-      }
-      keyIndex2 = url.indexOf(`&${key}`, keyIndex2 + 1);
-    }
-    encoded = /[%+]/.test(url);
-    if (!encoded) return;
-  }
-  const results = /* @__PURE__ */ Object.create(null);
-  encoded ??= /[%+]/.test(url);
-  let keyIndex = url.indexOf("?", 8);
-  while (keyIndex !== -1) {
-    const nextKeyIndex = url.indexOf("&", keyIndex + 1);
-    let valueIndex = url.indexOf("=", keyIndex);
-    if (valueIndex > nextKeyIndex && nextKeyIndex !== -1) valueIndex = -1;
-    let name = url.slice(keyIndex + 1, valueIndex === -1 ? nextKeyIndex === -1 ? void 0 : nextKeyIndex : valueIndex);
-    if (encoded) name = _decodeURI2(name);
-    keyIndex = nextKeyIndex;
-    if (name === "") continue;
-    let value;
-    if (valueIndex === -1) value = "";
-    else {
-      value = url.slice(valueIndex + 1, nextKeyIndex === -1 ? void 0 : nextKeyIndex);
-      if (encoded) value = _decodeURI2(value);
-    }
-    if (multiple) {
-      if (!(results[name] && Array.isArray(results[name]))) results[name] = [];
-      results[name].push(value);
-    } else results[name] ??= value;
-  }
-  return key ? results[key] : results;
-}, "_getQueryParam");
-var getQueryParam2 = _getQueryParam2;
-var getQueryParams2 = /* @__PURE__ */ __name((url, key) => {
-  return _getQueryParam2(url, key, true);
-}, "getQueryParams");
-var decodeURIComponent_2 = decodeURIComponent;
-
-// node_modules/@hono/hono/dist/request.js
-var HonoRequest2 = class {
-  static {
-    __name(this, "HonoRequest");
-  }
-  /**
-  * `.raw` can get the raw Request object.
-  *
-  * @see {@link https://hono.dev/docs/api/request#raw}
-  *
-  * @example
-  * ```ts
-  * // For Cloudflare Workers
-  * app.post('/', async (c) => {
-  *   const metadata = c.req.raw.cf?.hostMetadata?
-  *   ...
-  * })
-  * ```
-  */
-  raw;
-  #validatedData;
-  #matchResult;
-  routeIndex = 0;
-  /**
-  * `.path` can get the pathname of the request.
-  *
-  * @see {@link https://hono.dev/docs/api/request#path}
-  *
-  * @example
-  * ```ts
-  * app.get('/about/me', (c) => {
-  *   const pathname = c.req.path // `/about/me`
-  * })
-  * ```
-  */
-  path;
-  bodyCache = {};
-  constructor(request, path = "/", matchResult = [[]]) {
-    this.raw = request;
-    this.path = path;
-    this.#matchResult = matchResult;
-  }
-  param(key) {
-    return key ? this.#getDecodedParam(key) : this.#getAllDecodedParams();
-  }
-  #getDecodedParam(key) {
-    const paramKey = this.#matchResult[0][this.routeIndex]?.[1][key];
-    const param = this.#getParamValue(paramKey);
-    return param && tryDecodeURIComponent2(param);
-  }
-  #getAllDecodedParams() {
-    const decoded = {};
-    const keys = Object.keys(this.#matchResult[0][this.routeIndex]?.[1] ?? {});
-    for (const key of keys) {
-      const value = this.#getParamValue(this.#matchResult[0][this.routeIndex][1][key]);
-      if (value !== void 0) decoded[key] = tryDecodeURIComponent2(value);
-    }
-    return decoded;
-  }
-  #getParamValue(paramKey) {
-    return this.#matchResult[1] ? this.#matchResult[1][paramKey] : paramKey;
-  }
-  query(key) {
-    return getQueryParam2(this.url, key);
-  }
-  queries(key) {
-    return getQueryParams2(this.url, key);
-  }
-  header(name) {
-    if (name) return this.raw.headers.get(name) ?? void 0;
-    const headerData = /* @__PURE__ */ Object.create(null);
-    this.raw.headers.forEach((value, key) => {
-      headerData[key] = value;
-    });
-    return headerData;
-  }
-  async parseBody(options) {
-    return parseBody2(this, options);
-  }
-  #cachedBody = /* @__PURE__ */ __name((key) => {
-    const { bodyCache, raw: raw3 } = this;
-    const cachedBody = bodyCache[key];
-    if (cachedBody) return cachedBody;
-    for (const anyCachedKey in bodyCache) return bodyCache[anyCachedKey].then((body) => {
-      if (anyCachedKey === "json") body = JSON.stringify(body);
-      const contentType = anyCachedKey === "formData" ? void 0 : raw3.headers.get("content-type");
-      return new Response(body, { headers: contentType ? { "Content-Type": contentType } : void 0 })[key]();
-    });
-    return bodyCache[key] = raw3[key]();
-  }, "#cachedBody");
-  /**
-  * `.json()` can parse Request body of type `application/json`
-  *
-  * @see {@link https://hono.dev/docs/api/request#json}
-  *
-  * @example
-  * ```ts
-  * app.post('/entry', async (c) => {
-  *   const body = await c.req.json()
-  * })
-  * ```
-  */
-  json() {
-    return this.#cachedBody("text").then((text) => JSON.parse(text));
-  }
-  /**
-  * `.text()` can parse Request body of type `text/plain`
-  *
-  * @see {@link https://hono.dev/docs/api/request#text}
-  *
-  * @example
-  * ```ts
-  * app.post('/entry', async (c) => {
-  *   const body = await c.req.text()
-  * })
-  * ```
-  */
-  text() {
-    return this.#cachedBody("text");
-  }
-  /**
-  * `.arrayBuffer()` parse Request body as an `ArrayBuffer`
-  *
-  * @see {@link https://hono.dev/docs/api/request#arraybuffer}
-  *
-  * @example
-  * ```ts
-  * app.post('/entry', async (c) => {
-  *   const body = await c.req.arrayBuffer()
-  * })
-  * ```
-  */
-  arrayBuffer() {
-    return this.#cachedBody("arrayBuffer");
-  }
-  /**
-  * `.bytes()` parses the request body as a `Uint8Array`.
-  *
-  * @see {@link https://hono.dev/docs/api/request#bytes}
-  *
-  * @example
-  * ```ts
-  * app.post('/entry', async (c) => {
-  *   const body = await c.req.bytes()
-  * })
-  * ```
-  */
-  bytes() {
-    return this.#cachedBody("arrayBuffer").then((buffer) => new Uint8Array(buffer));
-  }
-  /**
-  * Parses the request body as a `Blob`.
-  * @example
-  * ```ts
-  * app.post('/entry', async (c) => {
-  *   const body = await c.req.blob();
-  * });
-  * ```
-  * @see https://hono.dev/docs/api/request#blob
-  */
-  blob() {
-    return this.#cachedBody("blob");
-  }
-  /**
-  * Parses the request body as `FormData`.
-  * @example
-  * ```ts
-  * app.post('/entry', async (c) => {
-  *   const body = await c.req.formData();
-  * });
-  * ```
-  * @see https://hono.dev/docs/api/request#formdata
-  */
-  formData() {
-    return this.#cachedBody("formData");
-  }
-  /**
-  * Adds validated data to the request.
-  *
-  * @param target - The target of the validation.
-  * @param data - The validated data to add.
-  */
-  addValidatedData(target, data) {
-    (this.#validatedData ??= {})[target] = data;
-  }
-  valid(target) {
-    return this.#validatedData?.[target];
-  }
-  /**
-  * `.url` can get the request url strings.
-  *
-  * @see {@link https://hono.dev/docs/api/request#url}
-  *
-  * @example
-  * ```ts
-  * app.get('/about/me', (c) => {
-  *   const url = c.req.url // `http://localhost:8787/about/me`
-  *   ...
-  * })
-  * ```
-  */
-  get url() {
-    return this.raw.url;
-  }
-  /**
-  * `.method` can get the method name of the request.
-  *
-  * @see {@link https://hono.dev/docs/api/request#method}
-  *
-  * @example
-  * ```ts
-  * app.get('/about/me', (c) => {
-  *   const method = c.req.method // `GET`
-  * })
-  * ```
-  */
-  get method() {
-    return this.raw.method;
-  }
-  get [GET_MATCH_RESULT2]() {
-    return this.#matchResult;
-  }
-  /**
-  * `.matchedRoutes` can return a matched route in the handler
-  *
-  * @deprecated
-  *
-  * Use matchedRoutes helper defined in "hono/route" instead.
-  *
-  * @see {@link https://hono.dev/docs/api/request#matchedroutes}
-  *
-  * @example
-  * ```ts
-  * app.use('*', async function logger(c, next) {
-  *   await next()
-  *   c.req.matchedRoutes.forEach(({ handler, method, path }, i) => {
-  *     const name = handler.name || (handler.length < 2 ? '[handler]' : '[middleware]')
-  *     console.log(
-  *       method,
-  *       ' ',
-  *       path,
-  *       ' '.repeat(Math.max(10 - path.length, 0)),
-  *       name,
-  *       i === c.req.routeIndex ? '<- respond from here' : ''
-  *     )
-  *   })
-  * })
-  * ```
-  */
-  get matchedRoutes() {
-    return this.#matchResult[0].map(([[, route]]) => route);
-  }
-  /**
-  * `.routePath` can retrieve the path registered within the handler
-  *
-  * @deprecated
-  *
-  * Use routePath helper defined in "hono/route" instead.
-  *
-  * @see {@link https://hono.dev/docs/api/request#routepath}
-  *
-  * @example
-  * ```ts
-  * app.get('/posts/:id', (c) => {
-  *   return c.json({ path: c.req.routePath })
-  * })
-  * ```
-  */
-  get routePath() {
-    return this.#matchResult[0].map(([[, route]]) => route)[this.routeIndex].path;
-  }
-};
-
-// node_modules/@hono/hono/dist/utils/html.js
-init_modules_watch_stub();
-var HtmlEscapedCallbackPhase2 = {
-  Stringify: 1,
-  BeforeStream: 2,
-  Stream: 3
-};
-var raw2 = /* @__PURE__ */ __name((value, callbacks) => {
-  const escapedString = new String(value);
-  escapedString.isEscaped = true;
-  escapedString.callbacks = callbacks;
-  return escapedString;
-}, "raw");
-var escapeRe2 = /[&<>'"]/;
-var stringBufferToString2 = /* @__PURE__ */ __name(async (buffer, callbacks) => {
-  let str = "";
-  callbacks ||= [];
-  const resolvedBuffer = await Promise.all(buffer);
-  for (let i = resolvedBuffer.length - 1; ; i--) {
-    str += resolvedBuffer[i];
-    i--;
-    if (i < 0) break;
-    let r = resolvedBuffer[i];
-    if (r == null || typeof r === "boolean") continue;
-    if (typeof r === "number") {
-      str += r;
-      continue;
-    }
-    if (typeof r === "object") callbacks.push(...r.callbacks || []);
-    const isEscaped = r.isEscaped;
-    r = await (typeof r === "object" ? r.toString() : r);
-    if (typeof r === "object") callbacks.push(...r.callbacks || []);
-    if (r.isEscaped ?? isEscaped) str += r;
-    else {
-      const buf = [str];
-      escapeToBuffer2(r, buf);
-      str = buf[0];
-    }
-  }
-  return raw2(str, callbacks);
-}, "stringBufferToString");
-var escapeToBuffer2 = /* @__PURE__ */ __name((str, buffer) => {
-  const match3 = str.search(escapeRe2);
-  if (match3 === -1) {
-    buffer[0] += str;
-    return;
-  }
-  let escape;
-  let index;
-  let lastIndex = 0;
-  for (index = match3; index < str.length; index++) {
-    switch (str.charCodeAt(index)) {
-      case 34:
-        escape = "&quot;";
-        break;
-      case 39:
-        escape = "&#39;";
-        break;
-      case 38:
-        escape = "&amp;";
-        break;
-      case 60:
-        escape = "&lt;";
-        break;
-      case 62:
-        escape = "&gt;";
-        break;
-      default:
-        continue;
-    }
-    buffer[0] += str.substring(lastIndex, index) + escape;
-    lastIndex = index + 1;
-  }
-  buffer[0] += str.substring(lastIndex, index);
-}, "escapeToBuffer");
-var resolveCallbackSync2 = /* @__PURE__ */ __name((str) => {
-  const callbacks = str.callbacks;
-  if (!callbacks?.length) return str;
-  const buffer = [str];
-  const context = {};
-  callbacks.forEach((c) => c({
-    phase: HtmlEscapedCallbackPhase2.Stringify,
-    buffer,
-    context
-  }));
-  return buffer[0];
-}, "resolveCallbackSync");
-var resolveCallback2 = /* @__PURE__ */ __name(async (str, phase, preserveCallbacks, context, buffer) => {
-  if (typeof str === "object" && !(str instanceof String)) {
-    if (!(str instanceof Promise)) str = str.toString();
-    if (str instanceof Promise) str = await str;
-  }
-  const callbacks = str.callbacks;
-  if (!callbacks?.length) return Promise.resolve(str);
-  if (buffer) buffer[0] += str;
-  else buffer = [str];
-  const resStr = Promise.all(callbacks.map((c) => c({
-    phase,
-    buffer,
-    context
-  }))).then((res) => Promise.all(res.filter(Boolean).map((str2) => resolveCallback2(str2, phase, false, context, buffer))).then(() => buffer[0]));
-  if (preserveCallbacks) return raw2(await resStr, callbacks);
-  else return resStr;
-}, "resolveCallback");
-
-// node_modules/@hono/hono/dist/context.js
-var TEXT_PLAIN2 = "text/plain; charset=UTF-8";
-var setDefaultContentType2 = /* @__PURE__ */ __name((contentType, headers) => {
-  return {
-    "Content-Type": contentType,
-    ...headers
-  };
-}, "setDefaultContentType");
-var createResponseInstance2 = /* @__PURE__ */ __name((body, init) => new Response(body, init), "createResponseInstance");
-var Context2 = class {
-  static {
-    __name(this, "Context");
-  }
-  #rawRequest;
-  #req;
-  /**
-  * `.env` can get bindings (environment variables, secrets, KV namespaces, D1 database, R2 bucket etc.) in Cloudflare Workers.
-  *
-  * @see {@link https://hono.dev/docs/api/context#env}
-  *
-  * @example
-  * ```ts
-  * // Environment object for Cloudflare Workers
-  * app.get('*', async c => {
-  *   const counter = c.env.COUNTER
-  * })
-  * ```
-  */
-  env = {};
-  #var;
-  finalized = false;
-  /**
-  * `.error` can get the error object from the middleware if the Handler throws an error.
-  *
-  * @see {@link https://hono.dev/docs/api/context#error}
-  *
-  * @example
-  * ```ts
-  * app.use('*', async (c, next) => {
-  *   await next()
-  *   if (c.error) {
-  *     // do something...
-  *   }
-  * })
-  * ```
-  */
-  error;
-  #status;
-  #executionCtx;
-  #res;
-  #layout;
-  #renderer;
-  #notFoundHandler;
-  #preparedHeaders;
-  #matchResult;
-  #path;
-  /**
-  * Creates an instance of the Context class.
-  *
-  * @param req - The Request object.
-  * @param options - Optional configuration options for the context.
-  */
-  constructor(req, options) {
-    this.#rawRequest = req;
-    if (options) {
-      this.#executionCtx = options.executionCtx;
-      this.env = options.env;
-      this.#notFoundHandler = options.notFoundHandler;
-      this.#path = options.path;
-      this.#matchResult = options.matchResult;
-    }
-  }
-  /**
-  * `.req` is the instance of {@link HonoRequest}.
-  */
-  get req() {
-    this.#req ??= new HonoRequest2(this.#rawRequest, this.#path, this.#matchResult);
-    return this.#req;
-  }
-  /**
-  * @see {@link https://hono.dev/docs/api/context#event}
-  * The FetchEvent associated with the current request.
-  *
-  * @throws Will throw an error if the context does not have a FetchEvent.
-  */
-  get event() {
-    if (this.#executionCtx && "respondWith" in this.#executionCtx) return this.#executionCtx;
-    else throw Error("This context has no FetchEvent");
-  }
-  /**
-  * @see {@link https://hono.dev/docs/api/context#executionctx}
-  * The ExecutionContext associated with the current request.
-  *
-  * @throws Will throw an error if the context does not have an ExecutionContext.
-  */
-  get executionCtx() {
-    if (this.#executionCtx) return this.#executionCtx;
-    else throw Error("This context has no ExecutionContext");
-  }
-  /**
-  * @see {@link https://hono.dev/docs/api/context#res}
-  * The Response object for the current request.
-  */
-  get res() {
-    return this.#res ||= createResponseInstance2(null, { headers: this.#preparedHeaders ??= new Headers() });
-  }
-  /**
-  * Sets the Response object for the current request.
-  *
-  * @param _res - The Response object to set.
-  */
-  set res(_res) {
-    if (this.#res && _res) {
-      _res = createResponseInstance2(_res.body, _res);
-      for (const [k, v] of this.#res.headers.entries()) {
-        if (k === "content-type") continue;
-        if (k === "set-cookie") {
-          const cookies = this.#res.headers.getSetCookie();
-          _res.headers.delete("set-cookie");
-          for (const cookie of cookies) _res.headers.append("set-cookie", cookie);
-        } else _res.headers.set(k, v);
-      }
-    }
-    this.#res = _res;
-    this.finalized = true;
-  }
-  /**
-  * `.render()` can create a response within a layout.
-  *
-  * @see {@link https://hono.dev/docs/api/context#render-setrenderer}
-  *
-  * @example
-  * ```ts
-  * app.get('/', (c) => {
-  *   return c.render('Hello!')
-  * })
-  * ```
-  */
-  render = /* @__PURE__ */ __name((...args) => {
-    this.#renderer ??= (content) => this.html(content);
-    return this.#renderer(...args);
-  }, "render");
-  /**
-  * Sets the layout for the response.
-  *
-  * @param layout - The layout to set.
-  * @returns The layout function.
-  */
-  setLayout = /* @__PURE__ */ __name((layout) => this.#layout = layout, "setLayout");
-  /**
-  * Gets the current layout for the response.
-  *
-  * @returns The current layout function.
-  */
-  getLayout = /* @__PURE__ */ __name(() => this.#layout, "getLayout");
-  /**
-  * `.setRenderer()` can set the layout in the custom middleware.
-  *
-  * @see {@link https://hono.dev/docs/api/context#render-setrenderer}
-  *
-  * @example
-  * ```tsx
-  * app.use('*', async (c, next) => {
-  *   c.setRenderer((content) => {
-  *     return c.html(
-  *       <html>
-  *         <body>
-  *           <p>{content}</p>
-  *         </body>
-  *       </html>
-  *     )
-  *   })
-  *   await next()
-  * })
-  * ```
-  */
-  setRenderer = /* @__PURE__ */ __name((renderer) => {
-    this.#renderer = renderer;
-  }, "setRenderer");
-  /**
-  * `.header()` can set headers.
-  *
-  * @see {@link https://hono.dev/docs/api/context#header}
-  *
-  * @example
-  * ```ts
-  * app.get('/welcome', (c) => {
-  *   // Set headers
-  *   c.header('X-Message', 'Hello!')
-  *   c.header('Content-Type', 'text/plain')
-  *
-  *   // Append multiple headers using the append option (e.g. Vary)
-  *   c.header('Vary', 'Accept-Encoding', { append: true })
-  *   c.header('Vary', 'User-Agent', { append: true })
-  *
-  *   return c.body('Thank you for coming')
-  * })
-  * ```
-  */
-  header = /* @__PURE__ */ __name((name, value, options) => {
-    if (this.finalized && !this.#res.bodyUsed) this.#res = createResponseInstance2(this.#res.body, this.#res);
-    const headers = this.#res ? this.#res.headers : this.#preparedHeaders ??= new Headers();
-    if (value === void 0) headers.delete(name);
-    else if (options?.append) headers.append(name, value);
-    else headers.set(name, value);
-  }, "header");
-  status = /* @__PURE__ */ __name((status) => {
-    this.#status = status;
-  }, "status");
-  /**
-  * `.set()` can set the value specified by the key.
-  *
-  * @see {@link https://hono.dev/docs/api/context#set-get}
-  *
-  * @example
-  * ```ts
-  * app.use('*', async (c, next) => {
-  *   c.set('message', 'Hono is hot!!')
-  *   await next()
-  * })
-  * ```
-  */
-  set = /* @__PURE__ */ __name((key, value) => {
-    this.#var ??= /* @__PURE__ */ new Map();
-    this.#var.set(key, value);
-  }, "set");
-  /**
-  * `.get()` can use the value specified by the key.
-  *
-  * @see {@link https://hono.dev/docs/api/context#set-get}
-  *
-  * @example
-  * ```ts
-  * app.get('/', (c) => {
-  *   const message = c.get('message')
-  *   return c.text(`The message is "${message}"`)
-  * })
-  * ```
-  */
-  get = /* @__PURE__ */ __name((key) => {
-    return this.#var ? this.#var.get(key) : void 0;
-  }, "get");
-  /**
-  * `.var` can access the value of a variable.
-  *
-  * @see {@link https://hono.dev/docs/api/context#var}
-  *
-  * @example
-  * ```ts
-  * const result = c.var.client.oneMethod()
-  * ```
-  */
-  get var() {
-    if (!this.#var) return {};
-    return Object.fromEntries(this.#var);
-  }
-  #newResponse(data, arg, headers) {
-    let responseHeaders = this.#res ? new Headers(this.#res.headers) : this.#preparedHeaders;
-    if (typeof arg === "object" && arg.headers) {
-      responseHeaders ??= new Headers();
-      for (const [key, value] of new Headers(arg.headers)) if (key === "set-cookie") responseHeaders.append(key, value);
-      else responseHeaders.set(key, value);
-    }
-    if (headers) {
-      if (!responseHeaders) {
-        let count = 0;
-        for (const k in headers) if (++count > 1 || typeof headers[k] !== "string") {
-          responseHeaders = new Headers();
-          break;
-        }
-      }
-      if (responseHeaders) for (const k in headers) {
-        const v = headers[k];
-        if (typeof v === "string") responseHeaders.set(k, v);
-        else {
-          responseHeaders.delete(k);
-          for (const v2 of v) responseHeaders.append(k, v2);
-        }
-      }
-    }
-    const status = typeof arg === "number" ? arg : arg?.status ?? this.#status;
-    return createResponseInstance2(data, {
-      status,
-      headers: responseHeaders ?? headers
-    });
-  }
-  newResponse = /* @__PURE__ */ __name((...args) => this.#newResponse(...args), "newResponse");
-  /**
-  * `.body()` can return the HTTP response.
-  * You can set headers with `.header()` and set HTTP status code with `.status`.
-  * This can also be set in `.text()`, `.json()` and so on.
-  *
-  * @see {@link https://hono.dev/docs/api/context#body}
-  *
-  * @example
-  * ```ts
-  * app.get('/welcome', (c) => {
-  *   // Set headers
-  *   c.header('X-Message', 'Hello!')
-  *   c.header('Content-Type', 'text/plain')
-  *   // Set HTTP status code
-  *   c.status(201)
-  *
-  *   // Return the response body
-  *   return c.body('Thank you for coming')
-  * })
-  * ```
-  */
-  body = /* @__PURE__ */ __name((data, arg, headers) => this.#newResponse(data, arg, headers), "body");
-  /**
-  * `.text()` can render text as `Content-Type:text/plain`.
-  *
-  * @see {@link https://hono.dev/docs/api/context#text}
-  *
-  * @example
-  * ```ts
-  * app.get('/say', (c) => {
-  *   return c.text('Hello!')
-  * })
-  * ```
-  */
-  text = /* @__PURE__ */ __name((text, arg, headers) => {
-    return !this.#preparedHeaders && !this.#status && !arg && !headers && !this.finalized ? new Response(text) : this.#newResponse(text, arg, setDefaultContentType2(TEXT_PLAIN2, headers));
-  }, "text");
-  /**
-  * `.json()` can render JSON as `Content-Type:application/json`.
-  *
-  * @see {@link https://hono.dev/docs/api/context#json}
-  *
-  * @example
-  * ```ts
-  * app.get('/api', (c) => {
-  *   return c.json({ message: 'Hello!' })
-  * })
-  * ```
-  */
-  json = /* @__PURE__ */ __name((object, arg, headers) => {
-    return this.#newResponse(JSON.stringify(object), arg, setDefaultContentType2("application/json", headers));
-  }, "json");
-  html = /* @__PURE__ */ __name((html3, arg, headers) => {
-    const res = /* @__PURE__ */ __name((html4) => this.#newResponse(html4, arg, setDefaultContentType2("text/html; charset=UTF-8", headers)), "res");
-    return typeof html3 === "object" ? resolveCallback2(html3, HtmlEscapedCallbackPhase2.Stringify, false, {}).then(res) : res(html3);
-  }, "html");
-  /**
-  * `.redirect()` can Redirect, default status code is 302.
-  *
-  * @see {@link https://hono.dev/docs/api/context#redirect}
-  *
-  * @example
-  * ```ts
-  * app.get('/redirect', (c) => {
-  *   return c.redirect('/')
-  * })
-  * app.get('/redirect-permanently', (c) => {
-  *   return c.redirect('/', 301)
-  * })
-  * ```
-  */
-  redirect = /* @__PURE__ */ __name((location, status) => {
-    const locationString = String(location);
-    this.header("Location", !/[^\x00-\xFF]/.test(locationString) ? locationString : encodeURI(locationString));
-    return this.newResponse(null, status ?? 302);
-  }, "redirect");
-  /**
-  * `.notFound()` can return the Not Found Response.
-  *
-  * @see {@link https://hono.dev/docs/api/context#notfound}
-  *
-  * @example
-  * ```ts
-  * app.get('/notfound', (c) => {
-  *   return c.notFound()
-  * })
-  * ```
-  */
-  notFound = /* @__PURE__ */ __name(() => {
-    this.#notFoundHandler ??= () => createResponseInstance2();
-    return this.#notFoundHandler(this);
-  }, "notFound");
-};
-
-// node_modules/@hono/hono/dist/hono.js
-init_modules_watch_stub();
-
-// node_modules/@hono/hono/dist/hono-base.js
-init_modules_watch_stub();
-
-// node_modules/@hono/hono/dist/compose.js
-init_modules_watch_stub();
-var compose2 = /* @__PURE__ */ __name((middleware, onError, onNotFound) => {
-  return (context, next) => {
-    let index = -1;
-    return dispatch(0);
-    async function dispatch(i) {
-      if (i <= index) throw new Error("next() called multiple times");
-      index = i;
-      let res;
-      let isError = false;
-      let handler;
-      if (middleware[i]) {
-        handler = middleware[i][0][0];
-        context.req.routeIndex = i;
-      } else handler = i === middleware.length && next || void 0;
-      if (handler) try {
-        res = await handler(context, () => dispatch(i + 1));
-      } catch (err) {
-        if (err instanceof Error && onError) {
-          context.error = err;
-          res = await onError(err, context);
-          isError = true;
-        } else throw err;
-      }
-      else if (context.finalized === false && onNotFound) res = await onNotFound(context);
-      if (res && (context.finalized === false || isError)) context.res = res;
-      return context;
-    }
-    __name(dispatch, "dispatch");
-  };
-}, "compose");
-
-// node_modules/@hono/hono/dist/helper/route/index.js
-init_modules_watch_stub();
-var matchedRoutes2 = /* @__PURE__ */ __name((c) => c.req[GET_MATCH_RESULT2][0].map(([[, route]]) => route), "matchedRoutes");
-var routePath2 = /* @__PURE__ */ __name((c, index) => matchedRoutes2(c).at(index ?? c.req.routeIndex)?.path ?? "", "routePath");
-
-// node_modules/@hono/hono/dist/router.js
-init_modules_watch_stub();
-var METHODS2 = [
-  "get",
-  "post",
-  "put",
-  "delete",
-  "options",
-  "patch",
-  "query"
-];
-var MESSAGE_MATCHER_IS_ALREADY_BUILT2 = "Can not add a route since the matcher is already built.";
-var UnsupportedPathError2 = class extends Error {
-  static {
-    __name(this, "UnsupportedPathError");
-  }
-};
-
-// node_modules/@hono/hono/dist/utils/constants.js
-init_modules_watch_stub();
-var COMPOSED_HANDLER2 = "__COMPOSED_HANDLER";
-
-// node_modules/@hono/hono/dist/utils/mount.js
-init_modules_watch_stub();
-var countTrailingSlashes2 = /* @__PURE__ */ __name((path) => {
-  let index = path.length;
-  while (index > 0 && path.charCodeAt(index - 1) === 47) index--;
-  return path.length - index;
-}, "countTrailingSlashes");
-var getPathPrefixLength2 = /* @__PURE__ */ __name((c, pathPrefix, routePath3) => {
-  if (!/[:*]/.test(pathPrefix)) return pathPrefix.length;
-  const path = c.req.path;
-  const matchResult = c.req[GET_MATCH_RESULT2];
-  const paramNames = /* @__PURE__ */ new Set();
-  let length = 0;
-  for (const part of splitRoutingPath2(pathPrefix)) {
-    if (part[0] === ":" && part.endsWith("}?")) throw new Error(`mount(): Optional regular expression parameters are not supported in "${routePath3}".`);
-    const pattern = getPattern2(part);
-    if (pattern && pattern !== "*") {
-      const name = pattern[1];
-      if (paramNames.has(name)) throw new Error(`mount(): Duplicate path parameter "${name}" in "${routePath3}".`);
-      paramNames.add(name);
-    }
-    if (pattern && pattern !== "*" && pattern[2] !== true) {
-      const value = matchResult.length === 2 ? matchResult[1][matchResult[0][c.req.routeIndex][1][pattern[1]]] : matchResult[0][c.req.routeIndex][1][pattern[1]];
-      length += value.length + 1;
-    } else if (pattern || part.endsWith("*")) {
-      const end = path.indexOf("/", length + 1);
-      length = end === -1 ? path.length : end;
-    } else length += part.length + 1;
-  }
-  return length;
-}, "getPathPrefixLength");
-var createMountedRequest2 = /* @__PURE__ */ __name((c, pathPrefix, routePath3) => {
-  if (/[^/]\*$/.test(routePath3)) throw new Error(`mount(): Wildcard must follow "/" in "${routePath3}".`);
-  const prefixLength = getPathPrefixLength2(c, pathPrefix, routePath3);
-  const path = c.req.path.slice(prefixLength) || "/";
-  if (prefixLength > c.req.path.length || path[0] !== "/" || /\/(?:\.|%2e){1,2}(?:\/|$)/i.test(path)) throw new HTTPException2(400, { message: "Invalid mounted path" });
-  const rawUrl = c.req.raw.url;
-  if (/^[^/?#]*\/\/[^/?#\\]*[?#\\]/.test(rawUrl)) throw new HTTPException2(400, { message: "Invalid mounted path" });
-  const rawPathEnd = rawUrl.search(/[?#]/);
-  const rawTrailingSlashes = countTrailingSlashes2(rawPathEnd === -1 ? rawUrl : rawUrl.slice(0, rawPathEnd));
-  if (rawTrailingSlashes > 1 && countTrailingSlashes2(c.req.path) === rawTrailingSlashes - 1) throw new HTTPException2(400, { message: "Invalid mounted path" });
-  const url = new URL(rawUrl);
-  url.pathname = path.replace(/[\\\t\n\r]/g, encodeURIComponent);
-  if (path.includes("%")) {
-    let decoded;
-    try {
-      decoded = decodeURI(path);
-    } catch {
-    }
-    if (decoded === void 0) {
-      if (tryDecode2(url.pathname, (value) => decodeURI(value.replace(/%25/g, "%2525"))) !== path) throw new HTTPException2(400, { message: "Invalid mounted path" });
-    }
-  }
-  return new Request(url, c.req.raw);
-}, "createMountedRequest");
-
-// node_modules/@hono/hono/dist/hono-base.js
-var notFoundHandler2 = /* @__PURE__ */ __name((c) => {
-  return c.text("404 Not Found", 404);
-}, "notFoundHandler");
-var errorHandler2 = /* @__PURE__ */ __name((err, c) => {
-  if ("getResponse" in err) {
-    const res = err.getResponse();
-    return c.newResponse(res.body, res);
-  }
-  console.error(err);
-  return c.text("Internal Server Error", 500);
-}, "errorHandler");
-var Hono4 = class Hono5 {
-  static {
-    __name(this, "Hono");
-  }
-  get;
-  post;
-  put;
-  delete;
-  options;
-  patch;
-  query;
-  all;
-  on;
-  use;
-  router;
-  getPath;
-  _basePath = "/";
-  #path = "/";
-  routes = [];
-  constructor(options = {}) {
-    [...METHODS2, "all"].forEach((method) => {
-      this[method] = (args1, ...args) => {
-        const methodName = method.toUpperCase();
-        if (typeof args1 === "string") this.#path = args1;
-        else this.#addRoute(methodName, this.#path, args1);
-        args.forEach((handler) => {
-          this.#addRoute(methodName, this.#path, handler);
-        });
-        return this;
-      };
-    });
-    this.on = (method, path, ...handlers) => {
-      for (const p of [path].flat()) {
-        this.#path = p;
-        for (const m of [method].flat()) {
-          const methodName = m.toUpperCase();
-          for (const handler of handlers) this.#addRoute(methodName, this.#path, handler);
-        }
-      }
-      return this;
-    };
-    this.use = (arg1, ...handlers) => {
-      if (typeof arg1 === "string") this.#path = arg1;
-      else {
-        this.#path = "*";
-        handlers.unshift(arg1);
-      }
-      handlers.forEach((handler) => {
-        this.#addRoute("ALL", this.#path, handler);
-      });
-      return this;
-    };
-    const { strict, ...optionsWithoutStrict } = options;
-    Object.assign(this, optionsWithoutStrict);
-    this.getPath = strict ?? true ? options.getPath ?? getPath2 : getPathNoStrict2;
-  }
-  #clone() {
-    const clone = new Hono5({
-      router: this.router,
-      getPath: this.getPath
-    });
-    clone.errorHandler = this.errorHandler;
-    clone.#notFoundHandler = this.#notFoundHandler;
-    clone.routes = this.routes;
-    return clone;
-  }
-  #notFoundHandler = notFoundHandler2;
-  errorHandler = errorHandler2;
-  /**
-  * `.route()` allows grouping other Hono instance in routes.
-  *
-  * @see {@link https://hono.dev/docs/api/routing#grouping}
-  *
-  * @param {string} path - base Path
-  * @param {Hono} app - other Hono instance
-  * @returns {Hono} routed Hono instance
-  *
-  * @example
-  * ```ts
-  * const app = new Hono()
-  * const app2 = new Hono()
-  *
-  * app2.get("/user", (c) => c.text("user"))
-  * app.route("/api", app2) // GET /api/user
-  * ```
-  */
-  route(path, app6) {
-    const subApp = this.basePath(path);
-    app6.routes.map((r) => {
-      let handler;
-      if (app6.errorHandler === errorHandler2) handler = r.handler;
-      else {
-        handler = /* @__PURE__ */ __name(async (c, next) => (await compose2([], app6.errorHandler)(c, () => r.handler(c, next))).res, "handler");
-        handler[COMPOSED_HANDLER2] = r.handler;
-      }
-      subApp.#addRoute(r.method, r.path, handler, r.basePath);
-    });
-    return this;
-  }
-  /**
-  * `.basePath()` allows base paths to be specified.
-  *
-  * @see {@link https://hono.dev/docs/api/routing#base-path}
-  *
-  * @param {string} path - base Path
-  * @returns {Hono} changed Hono instance
-  *
-  * @example
-  * ```ts
-  * const api = new Hono().basePath('/api')
-  * ```
-  */
-  basePath(path) {
-    const subApp = this.#clone();
-    subApp._basePath = mergePath2(this._basePath, path);
-    return subApp;
-  }
-  /**
-  * `.onError()` handles an error and returns a customized Response.
-  *
-  * @see {@link https://hono.dev/docs/api/hono#error-handling}
-  *
-  * @param {ErrorHandler} handler - request Handler for error
-  * @returns {Hono} changed Hono instance
-  *
-  * @example
-  * ```ts
-  * app.onError((err, c) => {
-  *   console.error(`${err}`)
-  *   return c.text('Custom Error Message', 500)
-  * })
-  * ```
-  */
-  onError = /* @__PURE__ */ __name((handler) => {
-    this.errorHandler = handler;
-    return this;
-  }, "onError");
-  /**
-  * `.notFound()` allows you to customize a Not Found Response.
-  *
-  * @see {@link https://hono.dev/docs/api/hono#not-found}
-  *
-  * @param {NotFoundHandler} handler - request handler for not-found
-  * @returns {Hono} changed Hono instance
-  *
-  * @example
-  * ```ts
-  * app.notFound((c) => {
-  *   return c.text('Custom 404 Message', 404)
-  * })
-  * ```
-  */
-  notFound = /* @__PURE__ */ __name((handler) => {
-    this.#notFoundHandler = handler;
-    return this;
-  }, "notFound");
-  /**
-  * `.mount()` allows you to mount applications built with other frameworks into your Hono application.
-  *
-  * @deprecated Use `mount()` from `hono/mount` instead. `.mount()` will be removed in v5.
-  *
-  * @see {@link https://hono.dev/docs/api/hono#mount}
-  *
-  * @param {string} path - base Path
-  * @param {Function} applicationHandler - other Request Handler
-  * @param {MountOptions} [options] - options of `.mount()`
-  * @returns {Hono} mounted Hono instance
-  * @throws {Error} If automatic request rewriting encounters duplicate path parameter names or an optional regular expression parameter.
-  * @throws {HTTPException} With status 400 if automatic request rewriting cannot safely preserve the routed path.
-  *
-  * @example
-  * ```ts
-  * import { Router as IttyRouter } from 'itty-router'
-  * import { Hono } from 'hono'
-  * // Create itty-router application
-  * const ittyRouter = IttyRouter()
-  * // GET /itty-router/hello
-  * ittyRouter.get('/hello', () => new Response('Hello from itty-router'))
-  *
-  * const app = new Hono()
-  * app.mount('/itty-router', ittyRouter.handle)
-  * ```
-  *
-  * @example
-  * ```ts
-  * const app = new Hono()
-  * // Send the request to another application without modification.
-  * app.mount('/app', anotherApp, {
-  *   replaceRequest: (req) => req,
-  * })
-  * ```
-  */
-  mount(path, applicationHandler, options) {
-    let replaceRequest;
-    let optionHandler;
-    if (options) {
-      if (typeof options === "function") optionHandler = options;
-      else {
-        optionHandler = options.optionHandler;
-        if (options.replaceRequest === false) replaceRequest = /* @__PURE__ */ __name((request) => request, "replaceRequest");
-        else replaceRequest = options.replaceRequest;
-      }
-    }
-    const getOptions = optionHandler ? (c) => {
-      const options2 = optionHandler(c);
-      return Array.isArray(options2) ? options2 : [options2];
-    } : (c) => {
-      let executionContext = void 0;
-      try {
-        executionContext = c.executionCtx;
-      } catch {
-      }
-      return [c.env, executionContext];
-    };
-    const defaultReplaceRequest = /* @__PURE__ */ __name((c) => {
-      const mountedRoutePath = routePath2(c);
-      return createMountedRequest2(c, mountedRoutePath.replace(/\/?\*$/, ""), mountedRoutePath);
-    }, "defaultReplaceRequest");
-    const handler = /* @__PURE__ */ __name(async (c, next) => {
-      const res = await applicationHandler(replaceRequest ? replaceRequest(c.req.raw) : defaultReplaceRequest(c), ...getOptions(c));
-      if (res) return res;
-      await next();
-    }, "handler");
-    this.#addRoute("ALL", /(?:^|\/)\*$/.test(path) ? path : mergePath2(path, "*"), handler);
-    return this;
-  }
-  #addRoute(method, path, handler, baseRoutePath) {
-    path = mergePath2(this._basePath, path);
-    const r = {
-      basePath: baseRoutePath !== void 0 ? mergePath2(this._basePath, baseRoutePath) : this._basePath,
-      path,
-      method,
-      handler
-    };
-    this.router.add(method, path, [handler, r]);
-    this.routes.push(r);
-  }
-  #handleError(err, c) {
-    if (err instanceof Error) return this.errorHandler(err, c);
-    throw err;
-  }
-  #dispatch(request, executionCtx, env, method) {
-    if (method === "HEAD") return (async () => {
-      const res = await this.#dispatch(request, executionCtx, env, "GET");
-      const headRes = new Response(null, res);
-      res.body?.cancel().catch(() => {
-      });
-      return headRes;
-    })();
-    const path = this.getPath(request, { env });
-    const matchResult = this.router.match(method, path);
-    const c = new Context2(request, {
-      path,
-      matchResult,
-      env,
-      executionCtx,
-      notFoundHandler: this.#notFoundHandler
-    });
-    if (matchResult[0].length === 1) {
-      let res;
-      try {
-        res = matchResult[0][0][0][0](c, async () => {
-          c.res = await this.#notFoundHandler(c);
-        });
-      } catch (err) {
-        return this.#handleError(err, c);
-      }
-      return res instanceof Promise ? res.then((resolved) => resolved || (c.finalized ? c.res : this.#notFoundHandler(c))).catch((err) => this.#handleError(err, c)) : res ?? this.#notFoundHandler(c);
-    }
-    const composed = compose2(matchResult[0], this.errorHandler, this.#notFoundHandler);
-    return (async () => {
-      try {
-        const context = await composed(c);
-        if (!context.finalized) throw new Error("Context is not finalized. Did you forget to return a Response object or `await next()`?");
-        return context.res;
-      } catch (err) {
-        return this.#handleError(err, c);
-      }
-    })();
-  }
-  /**
-  * `.fetch()` will be entry point of your app.
-  *
-  * @see {@link https://hono.dev/docs/api/hono#fetch}
-  *
-  * @param {Request} request - request Object of request
-  * @param {Env} env - env Object
-  * @param {ExecutionContext} executionCtx - context of execution
-  * @returns {Response | Promise<Response>} response of request
-  *
-  */
-  fetch = /* @__PURE__ */ __name((request, ...rest) => {
-    return this.#dispatch(request, rest[1], rest[0], request.method);
-  }, "fetch");
-  /**
-  * `.request()` is a useful method for testing.
-  * You can pass a URL or pathname to send a GET request.
-  * app will return a Response object.
-  * ```ts
-  * test('GET /hello is ok', async () => {
-  *   const res = await app.request('/hello')
-  *   expect(res.status).toBe(200)
-  * })
-  * ```
-  * @see https://hono.dev/docs/api/hono#request
-  */
-  request = /* @__PURE__ */ __name((input, requestInit, Env, executionCtx) => {
-    if (input instanceof Request) return this.fetch(requestInit ? new Request(input, requestInit) : input, Env, executionCtx);
-    input = input.toString();
-    return this.fetch(new Request(/^https?:\/\//.test(input) ? input : `http://localhost${mergePath2("/", input)}`, requestInit), Env, executionCtx);
-  }, "request");
-  /**
-  * `.fire()` automatically adds a global fetch event listener.
-  * This can be useful for environments that adhere to the Service Worker API, such as non-ES module Cloudflare Workers.
-  * @deprecated
-  * Use `fire` from `hono/service-worker` instead.
-  * ```ts
-  * import { Hono } from 'hono'
-  * import { fire } from 'hono/service-worker'
-  *
-  * const app = new Hono()
-  * // ...
-  * fire(app)
-  * ```
-  * @see https://hono.dev/docs/api/hono#fire
-  * @see https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API
-  * @see https://developers.cloudflare.com/workers/reference/migrate-to-module-workers/
-  */
-  fire = /* @__PURE__ */ __name(() => {
-    addEventListener("fetch", (event) => {
-      event.respondWith(this.#dispatch(event.request, event, void 0, event.request.method));
-    });
-  }, "fire");
-};
-
-// node_modules/@hono/hono/dist/router/reg-exp-router/router.js
-init_modules_watch_stub();
-
-// node_modules/@hono/hono/dist/router/utils.js
-init_modules_watch_stub();
-var createNullObject2 = /* @__PURE__ */ __name(() => /* @__PURE__ */ Object.create(null), "createNullObject");
-
-// node_modules/@hono/hono/dist/router/reg-exp-router/matcher.js
-init_modules_watch_stub();
-var emptyParam2 = [];
-function match2(method, path) {
-  const matchers = this.buildAllMatchers();
-  const match3 = /* @__PURE__ */ __name(((method2, path2) => {
-    const matcher = matchers[method2] || matchers["ALL"];
-    const staticMatch = matcher[2][path2];
-    if (staticMatch) return staticMatch;
-    const match4 = path2.match(matcher[0]);
-    if (!match4) return [[], emptyParam2];
-    const index = match4.indexOf("", 1);
-    return [matcher[1][index], match4];
-  }), "match");
-  this.match = match3;
-  return match3(method, path);
-}
-__name(match2, "match");
-
-// node_modules/@hono/hono/dist/router/reg-exp-router/node.js
-init_modules_watch_stub();
-var LABEL_REG_EXP_STR2 = "[^/]+";
-var ONLY_WILDCARD_REG_EXP_STR2 = "[^]*";
-var TAIL_WILDCARD_REG_EXP_STR2 = "(?:|/[^]*)";
-var PATH_ERROR2 = /* @__PURE__ */ Symbol();
-var regExpMetaChars2 = /* @__PURE__ */ new Set(".\\+*[^]$()");
-function compareKey2(a, b) {
-  if (a.length === 1) return b.length === 1 ? a < b ? -1 : 1 : -1;
-  if (b.length === 1) return 1;
-  if (a === "[^]*" || a === "(?:|/[^]*)") return b === "[^]*" ? -1 : 1;
-  else if (b === "[^]*" || b === "(?:|/[^]*)") return -1;
-  if (a === "[^/]+") return 1;
-  else if (b === "[^/]+") return -1;
-  return a.length === b.length ? a < b ? -1 : 1 : b.length - a.length;
-}
-__name(compareKey2, "compareKey");
-var Node5 = class Node6 {
-  static {
-    __name(this, "Node");
-  }
-  #index;
-  #varIndex;
-  #children = createNullObject2();
-  insert(tokens, index, paramMap, context, keys) {
-    let node = this;
-    for (let i = 0, len = tokens.length; i < len; i++) {
-      const token = tokens[i];
-      const pattern = token.length === 1 ? token === "*" ? i === len - 1 ? [
-        "",
-        "",
-        ONLY_WILDCARD_REG_EXP_STR2
-      ] : [
-        "",
-        "",
-        LABEL_REG_EXP_STR2
-      ] : null : token === "/*" ? [
-        "",
-        "",
-        TAIL_WILDCARD_REG_EXP_STR2
-      ] : token.match(/^\:([^\{\}]+)(?:\{(.+)\})?$/);
-      let nextNode;
-      if (pattern) {
-        const name = pattern[1];
-        let regexpStr = pattern[2] || "[^/]+";
-        if (name && pattern[2]) {
-          if (new RegExp(regexpStr).test("")) throw PATH_ERROR2;
-          regexpStr = regexpStr.replace(/^\((?!\?:)(?=[^)]+\)$)/, "(?:");
-          if (/\((?!\?:)/.test(regexpStr)) throw PATH_ERROR2;
-          if (regexpStr.length === 1 && regExpMetaChars2.has(regexpStr)) throw PATH_ERROR2;
-        }
-        keys.push(regexpStr);
-        nextNode = node.#children[regexpStr];
-        if (!nextNode) {
-          if (regexpStr !== "[^]*" && regexpStr !== "(?:|/[^]*)") {
-            for (const k in node.#children) if ((regexpStr.length > 1 || k.length > 1) && k !== "[^]*" && k !== "(?:|/[^]*)") throw PATH_ERROR2;
-          }
-          nextNode = node.#children[regexpStr] = new Node6();
-        }
-        if (name !== "") {
-          nextNode.#varIndex ??= context.varIndex++;
-          paramMap.push([name, nextNode.#varIndex]);
-        }
-      } else {
-        keys.push(token);
-        nextNode = node.#children[token];
-        if (!nextNode) {
-          for (const k in node.#children) if (k.length > 1 && k !== "[^]*" && k !== "(?:|/[^]*)") throw PATH_ERROR2;
-          nextNode = node.#children[token] = new Node6();
-        }
-      }
-      node = nextNode;
-    }
-    if (node.#index !== void 0) throw PATH_ERROR2;
-    node.#index = index;
-  }
-  buildRegExpStr() {
-    const strList = Object.keys(this.#children).sort(compareKey2).map((k) => {
-      const c = this.#children[k];
-      const childStr = c.buildRegExpStr();
-      return childStr === "" ? "" : (typeof c.#varIndex === "number" ? `(${k})@${c.#varIndex}` : regExpMetaChars2.has(k) ? `\\${k}` : k) + childStr;
-    }).filter(Boolean);
-    if (typeof this.#index === "number" && this.#index !== -1) strList.unshift(`#${this.#index}`);
-    if (strList.length === 0) return "";
-    if (strList.length === 1) return strList[0];
-    return "(?:" + strList.join("|") + ")";
-  }
-};
-
-// node_modules/@hono/hono/dist/router/reg-exp-router/trie.js
-init_modules_watch_stub();
-var Trie2 = class {
-  static {
-    __name(this, "Trie");
-  }
-  #context = { varIndex: 0 };
-  #root = new Node5();
-  #index = 0;
-  paths = createNullObject2();
-  insert(path, isStatic) {
-    const keys = [];
-    if (isStatic) {
-      this.#root.insert(path.split(""), -1, [], this.#context, keys);
-      this.paths[path] = [
-        -1,
-        [],
-        keys
-      ];
-      return;
-    }
-    const paramAssoc = [];
-    const groups = [];
-    let markedPath = path;
-    for (let i = 0; ; ) {
-      let replaced = false;
-      markedPath = markedPath.replace(/\{(?:\{[\d,]+\}|[^}])+\}/g, (m) => {
-        const mark = `@\\${i}`;
-        groups[i] = [mark, m];
-        i++;
-        replaced = true;
-        return mark;
-      });
-      if (!replaced) break;
-    }
-    const tokens = markedPath.match(/(?::[^\/]+)|(?:\/\*$)|./gs) || [];
-    for (let i = groups.length - 1; i >= 0; i--) {
-      const [mark] = groups[i];
-      for (let j = tokens.length - 1; j >= 0; j--) if (tokens[j].indexOf(mark) !== -1) {
-        tokens[j] = tokens[j].replace(mark, groups[i][1]);
-        break;
-      }
-    }
-    this.#root.insert(tokens, this.#index, paramAssoc, this.#context, keys);
-    this.paths[path] = [
-      this.#index++,
-      paramAssoc,
-      keys
-    ];
-  }
-  buildRegExp() {
-    let regexp = this.#root.buildRegExpStr();
-    if (regexp === "") return [
-      /^$/,
-      [],
-      []
-    ];
-    let captureIndex = 0;
-    const indexReplacementMap = [];
-    const paramReplacementMap = [];
-    regexp = regexp.replace(/#(\d+)|@(\d+)|\.\*\$/g, (_, handlerIndex, paramIndex) => {
-      if (handlerIndex !== void 0) {
-        indexReplacementMap[++captureIndex] = Number(handlerIndex);
-        return "$()";
-      }
-      if (paramIndex !== void 0) {
-        paramReplacementMap[Number(paramIndex)] = ++captureIndex;
-        return "";
-      }
-      return "";
-    });
-    return [
-      new RegExp(`^${regexp}`),
-      indexReplacementMap,
-      paramReplacementMap
-    ];
-  }
-};
-
-// node_modules/@hono/hono/dist/router/reg-exp-router/router.js
-function endsWithWildcard2(keys) {
-  const tail = keys[keys.length - 1];
-  return tail === "[^]*" || tail === "(?:|/[^]*)";
-}
-__name(endsWithWildcard2, "endsWithWildcard");
-function covers2(wildcard, target) {
-  const last = wildcard.length - 1;
-  for (let i = 0; i < last; i++) if (wildcard[i] !== target[i]) return false;
-  return wildcard[last] === "[^]*" || target.length === last || target[last] === "/";
-}
-__name(covers2, "covers");
-var RegExpRouter2 = class {
-  static {
-    __name(this, "RegExpRouter");
-  }
-  name = "RegExpRouter";
-  #handlers;
-  #tries;
-  constructor() {
-    this.#handlers = { ["ALL"]: [] };
-    this.#tries = { ["ALL"]: new Trie2() };
-  }
-  #insertPath(method, path) {
-    try {
-      this.#tries[method].insert(path, !/\*|\/:/.test(path));
-    } catch (e) {
-      throw e === PATH_ERROR2 ? new UnsupportedPathError2(path) : e;
-    }
-  }
-  add(method, path, handler) {
-    const handlers = this.#handlers;
-    if (!handlers) throw new Error(MESSAGE_MATCHER_IS_ALREADY_BUILT2);
-    const tries = this.#tries;
-    if (!handlers[method]) {
-      tries[method] = new Trie2();
-      handlers[method] = [...handlers["ALL"]];
-      for (const p in tries["ALL"].paths) this.#insertPath(method, p);
-    }
-    if (path === "/*") path = "*";
-    const methods = method === "ALL" ? Object.keys(handlers) : [method];
-    const paths = checkOptionalParameter2(path) || [path];
-    for (const path2 of paths) for (const m of methods) {
-      if (!tries[m].paths[path2]) this.#insertPath(m, path2);
-      handlers[m].push([handler, path2]);
-    }
-  }
-  match = match2;
-  buildAllMatchers() {
-    const matchers = createNullObject2();
-    for (const method of Object.keys(this.#handlers)) matchers[method] = this.#buildMatcher(method);
-    this.#handlers = this.#tries = void 0;
-    return matchers;
-  }
-  #buildMatcher(method) {
-    const handlers = this.#handlers[method];
-    const trie = this.#tries[method];
-    const staticMap = createNullObject2();
-    const handlerData = [];
-    const [regexp, indexReplacementMap, paramReplacementMap] = trie.buildRegExp();
-    const own = createNullObject2();
-    const entries = handlers.map(([h, p], i) => {
-      (own[p] ??= []).push(i);
-      return [h, trie.paths[p][1].reduceRight((map, [key, varIndex]) => {
-        map[key] = paramReplacementMap[varIndex];
-        return map;
-      }, createNullObject2())];
-    });
-    const wildcards = Object.keys(own).filter((p) => endsWithWildcard2(trie.paths[p][2]));
-    for (const path in trie.paths) {
-      const [index, , keys] = trie.paths[path];
-      const indexes = [...own[path]];
-      for (const p of wildcards) if (p !== path && covers2(trie.paths[p][2], keys)) indexes.push(...own[p]);
-      const data = indexes.sort((a, b) => a - b).map((i) => entries[i]);
-      if (index === -1) {
-        const last = Math.max(-1, ...data.flatMap(([, map]) => Object.values(map)));
-        staticMap[path] = [data, last === -1 ? emptyParam2 : path.match(regexp).slice(0, last + 1)];
-      } else handlerData[index] = data;
-    }
-    return [
-      regexp,
-      indexReplacementMap.map((i) => handlerData[i]),
-      staticMap
-    ];
-  }
-};
-
-// node_modules/@hono/hono/dist/router/smart-router/router.js
-init_modules_watch_stub();
-var SmartRouter2 = class {
-  static {
-    __name(this, "SmartRouter");
-  }
-  name = "SmartRouter";
-  #routers = [];
-  #routes = [];
-  constructor(init) {
-    this.#routers = init.routers;
-  }
-  add(method, path, handler) {
-    if (!this.#routes) throw new Error(MESSAGE_MATCHER_IS_ALREADY_BUILT2);
-    this.#routes.push([
-      method,
-      path,
-      handler
-    ]);
-  }
-  match(method, path) {
-    if (!this.#routes) throw new Error("Fatal error");
-    const routers = this.#routers;
-    const routes = this.#routes;
-    const len = routers.length;
-    let i = 0;
-    let res;
-    for (; i < len; i++) {
-      const router = routers[i];
-      try {
-        for (let i2 = 0, len2 = routes.length; i2 < len2; i2++) router.add(...routes[i2]);
-        res = router.match(method, path);
-      } catch (e) {
-        if (e instanceof UnsupportedPathError2) continue;
-        throw e;
-      }
-      this.match = router.match.bind(router);
-      this.#routers = [router];
-      this.#routes = void 0;
-      break;
-    }
-    if (i === len) throw new Error("Fatal error");
-    this.name = `SmartRouter + ${this.activeRouter.name}`;
-    return res;
-  }
-  get activeRouter() {
-    if (this.#routes || this.#routers.length !== 1) throw new Error("No active router has been determined yet.");
-    return this.#routers[0];
-  }
-};
-
-// node_modules/@hono/hono/dist/router/trie-router/router.js
-init_modules_watch_stub();
-
-// node_modules/@hono/hono/dist/router/trie-router/node.js
-init_modules_watch_stub();
-var emptyParams2 = createNullObject2();
-var order2 = 0;
-var Node7 = class Node8 {
-  static {
-    __name(this, "Node");
-  }
-  #methods = [];
-  #children = createNullObject2();
-  #patterns = [];
-  #pattern;
-  #params = emptyParams2;
-  insert(method, path, handler) {
-    let curNode = this;
-    const parts = splitRoutingPath2(path);
-    const possibleKeys = /* @__PURE__ */ new Set();
-    let i = 0;
-    for (const p of parts) {
-      const nextP = parts[++i];
-      const pattern = getPattern2(p, nextP) || (nextP === void 0 && p && p.indexOf("*") === p.length - 1 ? p : null);
-      const isParam = Array.isArray(pattern);
-      const key = isParam ? pattern[0] : pattern || p;
-      const child = curNode.#children[key] ||= new Node8();
-      if (pattern && !child.#pattern) {
-        child.#pattern = pattern;
-        curNode.#patterns.push(child);
-      }
-      curNode = child;
-      if (isParam) possibleKeys.add(pattern[1]);
-    }
-    const methodMap = createNullObject2();
-    methodMap[method] = {
-      handler,
-      possibleKeys: [...possibleKeys],
-      score: ++order2
-    };
-    curNode.#methods.push(methodMap);
-  }
-  #pushHandlerSets(handlerSets, node, method, nodeParams, params) {
-    for (let i = 0, len = node.#methods.length; i < len; i++) {
-      const m = node.#methods[i];
-      const handlerSet = m[method] || m["ALL"];
-      if (handlerSet) {
-        handlerSet.params = createNullObject2();
-        handlerSets.push(handlerSet);
-        for (let i2 = 0, len2 = handlerSet.possibleKeys.length; i2 < len2; i2++) {
-          const key = handlerSet.possibleKeys[i2];
-          handlerSet.params[key] = params?.[key] && !i2 ? params[key] : nodeParams[key] ?? params?.[key];
-        }
-      }
-    }
-  }
-  search(method, path) {
-    const handlerSets = [];
-    this.#params = emptyParams2;
-    let curNodes = [this];
-    const parts = splitPath2(path);
-    const curNodesQueue = [];
-    const len = parts.length;
-    let partOffsets = null;
-    for (let i = 0; i < len; i++) {
-      const part = parts[i];
-      const isLast = i === len - 1;
-      const tempNodes = [];
-      for (let j = 0, len2 = curNodes.length; j < len2; j++) {
-        const node = curNodes[j];
-        const nextNode = node.#children[part];
-        if (nextNode) {
-          nextNode.#params = node.#params;
-          if (isLast) {
-            if (nextNode.#children["*"]) this.#pushHandlerSets(handlerSets, nextNode.#children["*"], method, node.#params);
-            this.#pushHandlerSets(handlerSets, nextNode, method, node.#params);
-          } else tempNodes.push(nextNode);
-        }
-        for (const child of node.#patterns) {
-          const pattern = child.#pattern;
-          const params = node.#params === emptyParams2 ? {} : { ...node.#params };
-          if (typeof pattern === "string") {
-            if (pattern === "*" || part.startsWith(pattern.slice(0, -1))) {
-              this.#pushHandlerSets(handlerSets, child, method, node.#params);
-              if (pattern === "*" && part !== "") {
-                child.#params = params;
-                tempNodes.push(child);
-              }
-            }
-            continue;
-          }
-          const [, name, matcher] = pattern;
-          if (!part && matcher === true) continue;
-          if (matcher !== true) {
-            if (!partOffsets) {
-              partOffsets = [];
-              let offset = path[0] === "/" ? 1 : 0;
-              for (let p = 0; p < len; p++) {
-                partOffsets[p] = offset;
-                offset += parts[p].length + 1;
-              }
-            }
-            const restPathString = path.slice(partOffsets[i]);
-            const m = matcher.exec(restPathString);
-            if (m) {
-              if (!Object.hasOwn(params, name)) params[name] = m[0];
-              this.#pushHandlerSets(handlerSets, child, method, node.#params, params);
-              if (m[0].length === restPathString.length && child.#children["*"]) this.#pushHandlerSets(handlerSets, child.#children["*"], method, node.#params, params);
-              for (const _ in child.#children) {
-                child.#params = params;
-                const componentCount = m[0].match(/\//g)?.length ?? 0;
-                (curNodesQueue[componentCount] ||= []).push(child);
-                break;
-              }
-              continue;
-            }
-          }
-          if (matcher === true || matcher.test(part)) {
-            if (!Object.hasOwn(params, name)) params[name] = part;
-            if (isLast) {
-              this.#pushHandlerSets(handlerSets, child, method, params, node.#params);
-              if (child.#children["*"]) this.#pushHandlerSets(handlerSets, child.#children["*"], method, params, node.#params);
-            } else {
-              child.#params = params;
-              tempNodes.push(child);
-            }
-          }
-        }
-      }
-      const shifted = curNodesQueue.shift();
-      curNodes = shifted ? tempNodes.concat(shifted) : tempNodes;
-    }
-    if (handlerSets[1]) handlerSets.sort((a, b) => {
-      return a.score - b.score;
-    });
-    return [handlerSets.map(({ handler, params }) => [handler, params])];
-  }
-};
-
-// node_modules/@hono/hono/dist/router/trie-router/router.js
-var TrieRouter2 = class {
-  static {
-    __name(this, "TrieRouter");
-  }
-  name = "TrieRouter";
-  #node = new Node7();
-  add(method, path, handler) {
-    for (const result of checkOptionalParameter2(path) || [path]) this.#node.insert(method, result, handler);
-  }
-  match(method, path) {
-    return this.#node.search(method, path);
-  }
-};
-
-// node_modules/@hono/hono/dist/router/trie-router/index.js
-init_modules_watch_stub();
-
-// node_modules/@hono/hono/dist/hono.js
-var Hono6 = class extends Hono4 {
-  static {
-    __name(this, "Hono");
-  }
-  /**
-  * Creates an instance of the Hono class.
-  *
-  * @param options - Optional configuration options for the Hono instance.
-  */
-  constructor(options = {}) {
-    super(options);
-    this.router = options.router ?? new SmartRouter2({ routers: [new RegExpRouter2(), new TrieRouter2()] });
-  }
-};
-
-// node_modules/@hono/hono/dist/helper/html/index.js
+// node_modules/hono/dist/helper/html/index.js
 init_modules_watch_stub();
 var html = /* @__PURE__ */ __name((strings, ...values) => {
   const buffer = [""];
@@ -28689,7 +26644,7 @@ var html = /* @__PURE__ */ __name((strings, ...values) => {
     const children = Array.isArray(values[i]) ? values[i].flat(Infinity) : [values[i]];
     for (let i2 = 0, len2 = children.length; i2 < len2; i2++) {
       const child = children[i2];
-      if (typeof child === "string") escapeToBuffer2(child, buffer);
+      if (typeof child === "string") escapeToBuffer(child, buffer);
       else if (typeof child === "number") buffer[0] += child;
       else if (typeof child === "boolean" || child === null || child === void 0) continue;
       else if (typeof child === "object" && child.isEscaped) {
@@ -28700,11 +26655,11 @@ var html = /* @__PURE__ */ __name((strings, ...values) => {
           else buffer[0] += tmp;
         }
       } else if (child instanceof Promise) buffer.unshift("", child);
-      else escapeToBuffer2(child.toString(), buffer);
+      else escapeToBuffer(child.toString(), buffer);
     }
   }
   buffer[0] += strings.at(-1);
-  return buffer.length === 1 ? "callbacks" in buffer ? raw2(resolveCallbackSync2(raw2(buffer[0], buffer.callbacks))) : raw2(buffer[0]) : stringBufferToString2(buffer, buffer.callbacks);
+  return buffer.length === 1 ? "callbacks" in buffer ? raw(resolveCallbackSync(raw(buffer[0], buffer.callbacks))) : raw(buffer[0]) : stringBufferToString(buffer, buffer.callbacks);
 }, "html");
 
 // database/knex.ts
@@ -29584,7 +27539,7 @@ async function isLoggedIn(c) {
 __name(isLoggedIn, "isLoggedIn");
 
 // routes/account.ts
-var app = new Hono6();
+var app = new Hono3();
 app.get("/signup", async (c) => {
   const { loggedIn } = await isLoggedIn(c);
   if (loggedIn) {
@@ -29709,35 +27664,6 @@ var account_default = app;
 
 // routes/keychain.ts
 init_modules_watch_stub();
-
-// node_modules/hono/dist/helper/html/index.js
-init_modules_watch_stub();
-var html2 = /* @__PURE__ */ __name((strings, ...values) => {
-  const buffer = [""];
-  for (let i = 0, len = strings.length - 1; i < len; i++) {
-    buffer[0] += strings[i];
-    const children = Array.isArray(values[i]) ? values[i].flat(Infinity) : [values[i]];
-    for (let i2 = 0, len2 = children.length; i2 < len2; i2++) {
-      const child = children[i2];
-      if (typeof child === "string") escapeToBuffer(child, buffer);
-      else if (typeof child === "number") buffer[0] += child;
-      else if (typeof child === "boolean" || child === null || child === void 0) continue;
-      else if (typeof child === "object" && child.isEscaped) {
-        if (child.callbacks) buffer.unshift("", child);
-        else {
-          const tmp = child.toString();
-          if (tmp instanceof Promise) buffer.unshift("", tmp);
-          else buffer[0] += tmp;
-        }
-      } else if (child instanceof Promise) buffer.unshift("", child);
-      else escapeToBuffer(child.toString(), buffer);
-    }
-  }
-  buffer[0] += strings.at(-1);
-  return buffer.length === 1 ? "callbacks" in buffer ? raw(resolveCallbackSync(raw(buffer[0], buffer.callbacks))) : raw(buffer[0]) : stringBufferToString(buffer, buffer.callbacks);
-}, "html");
-
-// routes/keychain.ts
 var app2 = new Hono3();
 app2.put("/store", async (c) => {
   try {
@@ -29819,14 +27745,14 @@ app2.get("/unlock", async (c) => {
     nonce = await createNonce();
   } catch (_) {
     return c.html(
-      html2`
+      html`
         <p>Failed to generate login nonce: please refresh the page and try again.</p>
       `
     );
   }
   console.log(`Created unlock form nonce=${nonce}`);
   return c.html(
-    html2`
+    html`
       <div id="password-modal-overlay" class="password-modal-overlay" hidden>
         <div
           class="window password-modal-window"
@@ -29894,7 +27820,7 @@ app2.post("/unlock", async (c) => {
       new Uint8Array(selectResult.encrypted_service_password)
     );
     if (!nonceValid) throw new Error("Nonce invalid. Potential replay attack?");
-    return c.html(html2`
+    return c.html(html`
       <p>Your decrypted password:</p><span class="hover-secret">${new TextDecoder().decode(decryptedCred)}</span></p>
     `);
   } catch (e) {
@@ -29981,7 +27907,7 @@ var addHeadHTML = /* @__PURE__ */ __name(() => createMiddleware(async (c, next) 
 
 // routes/homepage.ts
 init_modules_watch_stub();
-var app3 = new Hono6();
+var app3 = new Hono3();
 app3.get("/get-username", async (c) => {
   const { loggedIn, userId } = await isLoggedIn(c);
   if (!loggedIn || !userId) {
@@ -30289,7 +28215,7 @@ var homepage_default = app3;
 
 // routes/household_static.ts
 init_modules_watch_stub();
-var app4 = new Hono6();
+var app4 = new Hono3();
 function parsePositiveInteger(value) {
   if (value === null || value === void 0 || value === "") return null;
   const parsed = Number(value);
@@ -30377,13 +28303,13 @@ app4.get("/", async (c) => {
 });
 function renderMembers(members) {
   if (members.length === 0) {
-    return html2`
+    return html`
       <li>No members have been added yet.</li>
     `;
   }
-  return html2`
+  return html`
     ${members.map(
-    (member) => html2`
+    (member) => html`
         <li>
           <div class="member-row">
             <span><strong>${member.name}</strong> - ${member.role}</span>
@@ -30396,11 +28322,11 @@ function renderMembers(members) {
 __name(renderMembers, "renderMembers");
 function renderAccountsTable(accounts, isManager, householdId) {
   if (accounts.length === 0) {
-    return html2`
+    return html`
       <p>No streaming accounts have been added yet.</p>
     `;
   }
-  return html2`
+  return html`
     <table class="account-table" aria-label="Stored streaming accounts">
       <thead>
         <tr>
@@ -30412,7 +28338,7 @@ function renderAccountsTable(accounts, isManager, householdId) {
       </thead>
       <tbody>
         ${accounts.map(
-    (account) => html2`
+    (account) => html`
             <tr>
               <td>${account.service_name}</td>
               <td>${account.account_identifier ?? ""}</td>
@@ -30456,7 +28382,7 @@ function renderAccountsTable(accounts, isManager, householdId) {
 }
 __name(renderAccountsTable, "renderAccountsTable");
 function renderErrorPage(message) {
-  return html2`
+  return html`
     <!DOCTYPE html>
     <html lang="en">
       <head>
@@ -30489,7 +28415,7 @@ function renderPage(args) {
   const viewerContextClass = `viewer-context ${isManager ? "manager" : "member"}`;
   const viewerContextText = `Viewing as ${viewer.username} - ${isManager ? "Manager" : "Member"}`;
   const managerOnlyNote = isManager ? "Manager tools are enabled." : "Member view: you can add accounts, but only managers can delete them.";
-  return html2`
+  return html`
     <!-- Assisted-by: GitHub Copilot:GPT-5.3-Codex [apply_patch] [get_errors] -->
 
     <!DOCTYPE html>

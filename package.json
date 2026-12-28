@@ -13,7 +13,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@hono/hono": "npm:hono@^4.12.14",
     "hono": "^4.12.14",
     "knex": "^3.3.0",
     "pg": "^8.23.1"

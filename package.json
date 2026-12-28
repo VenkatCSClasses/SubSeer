@@ -1,0 +1,25 @@
+{
+  "name": "subseer",
+  "version": "1.0.0",
+  "description": "SubSeer is a household subscription website made for families/roommates to share and update credentials.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@hono/hono": "npm:hono@^4.12.14",
+    "hono": "^4.12.14",
+    "knex": "^3.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

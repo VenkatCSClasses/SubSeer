@@ -1,6 +1,5 @@
-import { it } from "@std/testing/bdd";
-import { assertEquals } from "@std/assert";
+import { expect, it } from "vitest";
 
 it("Should run tests", () => {
-  assertEquals(1, 1);
+  expect(1).toBe(1);
 });

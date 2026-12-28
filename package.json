@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "preview": "wrangler preview"
+    "preview": "wrangler preview",
+    "test": "vitest run --config vitest.config.ts && vitest run --config vitest.node.config.ts"
   },
   "keywords": [],
   "author": "",
@@ -18,8 +19,10 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
     "@types/pg": "^8.23.1",
     "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
     "wrangler": "^4.177.0"
   }
 }

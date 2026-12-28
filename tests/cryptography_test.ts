@@ -1,7 +1,9 @@
 // Written with the assistance of Claude 4.5 Haiku / Reviewed by Sam K
 
-import { describe, it } from "@std/testing/bdd";
-import { assertEquals, assertExists, assertRejects } from "@std/assert";
+import { describe, expect, it, vi } from "vitest";
+import { assertEquals, assertExists, assertRejects } from "./assert.ts";
+vi.mock("../database/knex.ts", () => ({ db: {} }));
+
 import {
   exportRSAKeyPair,
   generateAccountSecrets,
@@ -18,8 +20,8 @@ describe("Cryptography - RSA Key Operations", () => {
     const keyPair = await generateRSAKeyPair();
     assertExists(keyPair.publicKey);
     assertExists(keyPair.privateKey);
-    assertEquals(keyPair.publicKey.type, "public");
-    assertEquals(keyPair.privateKey.type, "private");
+    expect(keyPair.publicKey.type).toBe("public");
+    expect(keyPair.privateKey.type).toBe("private");
   });
 
   it("Should export RSA key pair to Uint8Array format", async () => {
@@ -28,8 +30,8 @@ describe("Cryptography - RSA Key Operations", () => {
 
     assertExists(exported.public);
     assertExists(exported.private);
-    assertEquals(exported.public instanceof Uint8Array, true);
-    assertEquals(exported.private instanceof Uint8Array, true);
+    expect(exported.public).toBeInstanceOf(Uint8Array);
+    expect(exported.private).toBeInstanceOf(Uint8Array);
   });
 
   it("Should import and use public key for encryption", async () => {
@@ -41,7 +43,7 @@ describe("Cryptography - RSA Key Operations", () => {
 
     assertExists(importedPublicKey);
     assertEquals(importedPublicKey.type, "public");
-    assertEquals(importedPublicKey.usages.includes("encrypt"), true);
+    expect(importedPublicKey.usages).toContain("encrypt");
   });
 
   it("Should import and use private key for decryption", async () => {
@@ -53,7 +55,7 @@ describe("Cryptography - RSA Key Operations", () => {
 
     assertExists(importedPrivateKey);
     assertEquals(importedPrivateKey.type, "private");
-    assertEquals(importedPrivateKey.usages.includes("decrypt"), true);
+    expect(importedPrivateKey.usages).toContain("decrypt");
   });
 });
 
@@ -62,8 +64,8 @@ describe("Cryptography - Password-Based Key Derivation", () => {
     const salt = await getRandomSalt();
 
     assertExists(salt);
-    assertEquals(salt instanceof Uint8Array, true);
-    assertEquals(salt.length, 128);
+    expect(salt).toBeInstanceOf(Uint8Array);
+    expect(salt).toHaveLength(128);
   });
 
   it("Should derive symmetric key from password and salt", async () => {
@@ -73,8 +75,8 @@ describe("Cryptography - Password-Based Key Derivation", () => {
     const key = await getSymmKeyFromPassword(password, new Uint8Array(salt));
 
     assertExists(key);
-    assertEquals(key.type, "secret");
-    assertEquals(key.algorithm.name, "AES-GCM");
+    expect(key.type).toBe("secret");
+    expect(key.algorithm.name).toBe("AES-GCM");
   });
 
   it("Should produce different keys for different passwords", async () => {
@@ -103,17 +105,17 @@ describe("Cryptography - Account Secrets Generation", () => {
     assertExists(secrets.password_salt);
     assertExists(secrets.encrypted_private_key);
 
-    assertEquals(secrets.public_key instanceof Uint8Array, true);
-    assertEquals(secrets.password_salt instanceof Uint8Array, true);
-    assertEquals(secrets.encrypted_private_key instanceof Uint8Array, true);
+    expect(secrets.public_key).toBeInstanceOf(Uint8Array);
+    expect(secrets.password_salt).toBeInstanceOf(Uint8Array);
+    expect(secrets.encrypted_private_key).toBeInstanceOf(Uint8Array);
   });
 
   it("Should encrypt private key with password", async () => {
     const password = "testPassword123";
     const secrets = await generateAccountSecrets(password);
 
-    assertEquals(secrets.encrypted_private_key.length > 0, true);
-    assertEquals(secrets.password_salt.length, 128);
+    expect(secrets.encrypted_private_key.length).toBeGreaterThan(0);
+    expect(secrets.password_salt).toHaveLength(128);
   });
 });
 
@@ -129,8 +131,8 @@ describe("Cryptography - Unlock Private Key", () => {
     );
 
     assertExists(unlockedKey);
-    assertEquals(unlockedKey.type, "private");
-    assertEquals(unlockedKey.usages.includes("decrypt"), true);
+    expect(unlockedKey.type).toBe("private");
+    expect(unlockedKey.usages).toContain("decrypt");
   });
 
   it("Should fail to unlock with incorrect password", async () => {
@@ -179,6 +181,6 @@ describe("Cryptography - End-to-End Encryption", () => {
       encrypted,
     );
 
-    assertEquals(new TextDecoder().decode(decrypted), "Secret message");
+    expect(new TextDecoder().decode(decrypted)).toBe("Secret message");
   });
 });

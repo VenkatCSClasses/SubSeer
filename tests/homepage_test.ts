@@ -1,10 +1,17 @@
 // Assisted-by: Google Gemini:Gemini-3.1-Pro
 
-import { assert, assertEquals, assertStringIncludes } from "@std/assert";
+import { env as workerEnv } from "cloudflare:workers";
+import { describe, it } from "vitest";
+import { assertEquals, assertStringIncludes } from "./assert.ts";
 import { sign } from "hono/jwt";
 import { getJWTSecret } from "../cryptography.ts";
 import homepageApp from "../routes/homepage.ts";
 import { db, runMigrations } from "../database/knex.ts";
+
+const testDatabaseUrl = (workerEnv as unknown as {
+  TEST_DATABASE_URL?: string;
+}).TEST_DATABASE_URL;
+const homepageSuite = testDatabaseUrl ? describe : describe.skip;
 
 async function makeJwtCookie(userId: number) {
   const token = await sign(
@@ -56,9 +63,14 @@ async function createTestHousehold(name: string, code: number) {
   return -1;
 }
 
-// Test all homepage routes
-Deno.test("homepage routes test suite", async (t) => {
-  await runMigrations();
+describe("homepage routes", () => {
+  homepageSuite("integration suite", () => {
+    it("covers the homepage route flows", async () => {
+      await runMigrations();
+      const runStep = async (
+        _name: string,
+        action: () => Promise<void>,
+      ) => action();
 
   const uniqueSuffix = Date.now().toString();
   const aliceName = `Alice${uniqueSuffix}`;
@@ -77,7 +89,7 @@ Deno.test("homepage routes test suite", async (t) => {
   let sharedCode = 222222 + Math.floor(Math.random() * 1000);
 
   // Add dummy data to the database
-  await t.step("setup data", async () => {
+  await runStep("setup data", async () => {
     managerId = await createTestUser(aliceName);
     memberId = await createTestUser(bobName);
     outsiderId = await createTestUser(charlieName);
@@ -98,7 +110,7 @@ Deno.test("homepage routes test suite", async (t) => {
   });
 
   // Unit test for get-username route
-  await t.step("get-username test", async () => {
+  await runStep("get-username test", async () => {
     // Success Case
     const res = await homepageApp.request("/get-username", {
       headers: { Cookie: await makeJwtCookie(managerId) }
@@ -115,7 +127,7 @@ Deno.test("homepage routes test suite", async (t) => {
   });
 
   // Unit test for manager-households route
-  await t.step("manager-households test", async () => {
+  await runStep("manager-households test", async () => {
     // Success Case: Alice has 2 manager households
     const res = await homepageApp.request("/manager-households", {
       headers: { Cookie: await makeJwtCookie(managerId) }
@@ -138,7 +150,7 @@ Deno.test("homepage routes test suite", async (t) => {
   });
 
   // Unit test for member-households route
-  await t.step("member-households test", async () => {
+  await runStep("member-households test", async () => {
     // Success Case: Bob is Member in 1 household
     const resBob = await homepageApp.request("/member-households", {
       headers: { Cookie: await makeJwtCookie(memberId) }
@@ -159,7 +171,7 @@ Deno.test("homepage routes test suite", async (t) => {
   });
 
   // Unit test for leave-dropdown route
-  await t.step("leave-dropdown test", async () => {
+  await runStep("leave-dropdown test", async () => {
     // Success Case: Bob is in sharedHouseId
     const resBob = await homepageApp.request("/leave-dropdown", {
       headers: { Cookie: await makeJwtCookie(memberId) }
@@ -180,7 +192,7 @@ Deno.test("homepage routes test suite", async (t) => {
   });
 
   // Unit test for join-household route
-  await t.step("join-household test", async () => {
+  await runStep("join-household test", async () => {
     // We need the ACTUAL code AliceHouse got
     const aliceHouseData = await db("household").where({ household_id: singleHouseId }).first();
     const actualAliceCode = aliceHouseData.join_code;
@@ -219,7 +231,7 @@ Deno.test("homepage routes test suite", async (t) => {
   });
 
   // Unit test for create-household route
-  await t.step("create-household test", async () => {
+  await runStep("create-household test", async () => {
     const formData = new FormData();
     formData.append("householdName", `BrandNew${uniqueSuffix}`);
 
@@ -244,7 +256,7 @@ Deno.test("homepage routes test suite", async (t) => {
   });
 
   // Unit test for leave-household route
-  await t.step("leave-household test", async () => {
+  await runStep("leave-household test", async () => {
     // Member leaving (Bob from sharedHouseId)
     const formDataBob = new FormData();
     formDataBob.append("householdID", sharedHouseId.toString());
@@ -283,7 +295,7 @@ Deno.test("homepage routes test suite", async (t) => {
   });
 
   // Integration test for create-household, leave-dropdown, leave-household route
-  await t.step("Integration: create -> verify drop-down -> leave", async () => {
+  await runStep("Integration: create -> verify drop-down -> leave", async () => {
     // We create a fresh user so they have 0 households
     const isolatedUserId = await createTestUser(`CharlieIsolated${Date.now()}`);
 
@@ -326,7 +338,7 @@ Deno.test("homepage routes test suite", async (t) => {
   });
 
   // Integration test for join-household, leave-dropdown, leave-household route
-  await t.step("Integration: join -> verify drop-down -> leave", async () => {
+  await runStep("Integration: join -> verify drop-down -> leave", async () => {
     // We create a fresh user so they have 0 households
     const isolatedUserId = await createTestUser(`CharlieIsolated2${Date.now()}`);
     
@@ -374,7 +386,7 @@ Deno.test("homepage routes test suite", async (t) => {
   });
   
   // Integration test for create-household, manager-households route
-  await t.step("Integration: create -> verify manager list", async () => {
+  await runStep("Integration: create -> verify manager list", async () => {
     // Charlie creates a household
     const createName = `AnotherCharlieHouse${uniqueSuffix}`;
     const createForm = new FormData();
@@ -394,7 +406,7 @@ Deno.test("homepage routes test suite", async (t) => {
   });
   
   // Integration test for join-household, member-households route
-  await t.step("Integration: join -> verify member list", async () => {
+  await runStep("Integration: join -> verify member list", async () => {
     // Bob joins Alice House (which he isn't in yet)
     
     // We need the ACTUAL code AliceHouse got
@@ -418,7 +430,9 @@ Deno.test("homepage routes test suite", async (t) => {
   });
   
 
-  await t.step("cleanup", async () => {
+  await runStep("cleanup", async () => {
     await db.destroy();
+  });
+    });
   });
 });

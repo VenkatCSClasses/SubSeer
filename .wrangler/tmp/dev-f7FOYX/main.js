@@ -24283,10 +24283,10 @@ var require_knex = __commonJS({
   }
 });
 
-// .wrangler/tmp/bundle-q7cuOJ/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-YT7KxE/middleware-loader.entry.ts
 init_modules_watch_stub();
 
-// .wrangler/tmp/bundle-q7cuOJ/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-YT7KxE/middleware-insertion-facade.js
 init_modules_watch_stub();
 
 // main.ts
@@ -26665,6 +26665,7 @@ var html = /* @__PURE__ */ __name((strings, ...values) => {
 // database/knex.ts
 init_modules_watch_stub();
 var import_knex = __toESM(require_knex(), 1);
+import { env as cloudflareEnv } from "cloudflare:workers";
 
 // database/worker-libsql-stub.ts
 init_modules_watch_stub();
@@ -26696,6 +26697,7 @@ function getDenoEnv(name) {
   }
 }
 __name(getDenoEnv, "getDenoEnv");
+var workerEnv = cloudflareEnv;
 var isTest = (() => {
   return parseInt(getDenoEnv("IS_TEST") ?? "0");
 })();
@@ -26711,10 +26713,10 @@ var config = (() => {
   } else {
     return {
       client: "pg",
-      connection: getDenoEnv("DATABASE_URL") ?? "postgresql://subseer:subseer@localhost:5432/subseer",
+      connection: workerEnv.HYPERDRIVE?.connectionString ?? workerEnv.DATABASE_URL ?? getDenoEnv("DATABASE_URL") ?? "postgresql://subseer:subseer@localhost:5432/subseer",
       pool: {
-        min: 2,
-        max: 10
+        min: 0,
+        max: 5
       }
     };
   }
@@ -28718,7 +28720,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-q7cuOJ/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-YT7KxE/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -28751,7 +28753,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-q7cuOJ/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-YT7KxE/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;

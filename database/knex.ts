@@ -1,5 +1,6 @@
 import knex from "knex";
 import type { Knex } from "knex";
+import { env as cloudflareEnv } from "cloudflare:workers";
 import Database from "libsql";
 
 // @ts-ignore - internal knex dialect
@@ -23,6 +24,13 @@ function getDenoEnv(name: string): string | undefined {
   }
 }
 
+type WorkerDatabaseEnv = {
+  DATABASE_URL?: string;
+  HYPERDRIVE?: { connectionString: string };
+};
+
+const workerEnv = cloudflareEnv as unknown as WorkerDatabaseEnv;
+
 const isTest = (() => {
   return parseInt(getDenoEnv("IS_TEST") ?? "0");
 })();
@@ -39,11 +47,13 @@ const config: Knex.Config = (() => {
   } else {
     return {
       client: "pg",
-      connection: getDenoEnv("DATABASE_URL") ??
+      connection: workerEnv.HYPERDRIVE?.connectionString ??
+        workerEnv.DATABASE_URL ??
+        getDenoEnv("DATABASE_URL") ??
         "postgresql://subseer:subseer@localhost:5432/subseer",
       pool: {
-        min: 2,
-        max: 10,
+        min: 0,
+        max: 5,
       },
     };
   }

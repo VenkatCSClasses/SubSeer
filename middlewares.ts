@@ -4,6 +4,8 @@ export type WorkerBindings = {
   ASSETS: {
     fetch(request: Request | URL | string): Promise<Response>;
   };
+  DATABASE_URL?: string;
+  HYPERDRIVE?: { connectionString: string };
 };
 
 export const upgradeHTTPS = (exclude?: Array<string>) =>

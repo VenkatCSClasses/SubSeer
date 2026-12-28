@@ -3,6 +3,7 @@
   "name": "subseer",
   "main": "main.ts",
   "compatibility_date": "2026-12-28",
+  "compatibility_flags": ["nodejs_compat"],
   "alias": {
     "libsql": "./database/worker-libsql-stub.ts",
     "mariadb/callback": "./database/worker-mariadb-stub.ts"

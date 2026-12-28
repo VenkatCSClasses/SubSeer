@@ -12,12 +12,19 @@ class Client_LibSQL extends Client_BetterSQLite3 {
   }
 }
 
-const isTest = (() => {
+function getDenoEnv(name: string): string | undefined {
   try {
-    return parseInt(Deno.env.get("IS_TEST") ?? "0");
-  } catch (_) {
-    return 0;
+    const deno = (globalThis as typeof globalThis & {
+      Deno?: { env?: { get(name: string): string | undefined } };
+    }).Deno;
+    return deno?.env?.get(name);
+  } catch {
+    return undefined;
   }
+}
+
+const isTest = (() => {
+  return parseInt(getDenoEnv("IS_TEST") ?? "0");
 })();
 
 const config: Knex.Config = (() => {
@@ -32,7 +39,7 @@ const config: Knex.Config = (() => {
   } else {
     return {
       client: "pg",
-      connection: Deno.env.get("DATABASE_URL") ??
+      connection: getDenoEnv("DATABASE_URL") ??
         "postgresql://subseer:subseer@localhost:5432/subseer",
       pool: {
         min: 2,

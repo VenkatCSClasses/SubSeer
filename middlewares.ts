@@ -1,5 +1,11 @@
 import { createMiddleware } from "hono/factory";
 
+export type WorkerBindings = {
+  ASSETS: {
+    fetch(request: Request | URL | string): Promise<Response>;
+  };
+};
+
 export const upgradeHTTPS = (exclude?: Array<string>) =>
   createMiddleware(async (c, next) => {
     const url = new URL(c.req.url);
@@ -11,13 +17,17 @@ export const upgradeHTTPS = (exclude?: Array<string>) =>
     }
   });
 
-const headHTMLString = await Deno.readTextFile("static/head.html");
-
 export const addHeadHTML = () =>
-  createMiddleware(async (c, next) => {
+  createMiddleware<{ Bindings: WorkerBindings }>(async (c, next) => {
     await next();
 
     if (c.res.ok) {
+      const headResponse = await c.env.ASSETS.fetch(
+        new URL("/head.html", c.req.url),
+      );
+      if (!headResponse.ok) return;
+
+      const headHTMLString = await headResponse.text();
       const originalBody = await c.res.text();
       const transformedBody = originalBody.replace(
         "<!-- INSERT_HEAD_HTML -->",

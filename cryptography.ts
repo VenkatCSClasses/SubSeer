@@ -72,7 +72,6 @@ export async function importPrivateKey(
   );
 }
 
-//TODO: Real encryption
 export async function getSymmKeyFromPassword(
   password: string,
   salt: BufferSource,
@@ -103,7 +102,6 @@ export async function getSymmKeyFromPassword(
   );
 }
 
-//TODO: Real encryption
 export async function unlockKey(
   password: string,
   passwordSalt: Uint8Array,
@@ -126,7 +124,6 @@ export async function unlockKey(
   );
 }
 
-//TODO: Real encryption
 export async function generateAccountSecrets(password: string): Promise<{
   public_key: Uint8Array;
   password_salt: Uint8Array;

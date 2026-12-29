@@ -239,7 +239,7 @@ function renderErrorPage(
         <title>Household Not Found</title>
       </head>
       <body>
-        <div class="window" style="max-width:560px;margin:48px auto;">
+        <div class="window household-error-window">
           <div class="title-bar">
             <div class="title-bar-text">SubSeer Household View</div>
             <div class="title-bar-controls">

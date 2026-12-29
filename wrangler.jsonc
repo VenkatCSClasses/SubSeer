@@ -22,5 +22,16 @@
   },
   "triggers": {
     "crons": ["0 * * * *"]
+  },
+  "env": {
+    "local": {
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "local",
+          "localConnectionString": "postgresql://subseer:subseer@127.0.0.1:5432/subseer"
+        }
+      ]
+    }
   }
 }

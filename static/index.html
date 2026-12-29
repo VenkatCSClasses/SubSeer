@@ -23,7 +23,6 @@
           and have access to the join code that will allow other users to join the household. 
           Once they have joined the household, members are able to add new accounts 
           and they can view account information for ones they have access to.
-
         </p>
         <p>
           This website will be primarily used by families/roommates who share
@@ -37,10 +36,15 @@
           credentials, instead of having to pester others to find them out.
         </p>
         <p>
-          We implemented this using TypeScript and HTML. 
-          For runtime, we used Deno since it supports TypeScript better than Node.js, 
-          has built in security measures, and more tools to aid our process. 
-          License is CC0 1.0 Universal License, due to the use of LLMs to write tests and assist in coding.
+          We implemented this using TypeScript and HTML. For runtime, 
+          we originally used Deno since it supports TypeScript better 
+          than Node.js, has built in security measures, and more tools 
+          to aid our process. However, Deno Deploy has been sunset, 
+          so this fork of the original project is now using Cloudflare 
+          Workers. The database was migrated via Hyperdrive, and tests 
+          were updated to use Cloudflare Workers' Vitest integration. 
+          License is CC0 1.0 Universal License, due to the use of LLMs 
+          to write tests and assist in coding.
         </p>
         <a href="/login">
           <button class="full-width">

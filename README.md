@@ -4,7 +4,7 @@ SubSeer is a website that allows users to create and join ‘households’, bein
 <br><br>
 This website will be primarily used by families/roommates who share different accounts and want one localized place to store account information. It will streamline the communication between members of those groups by allowing everyone to see account information in one place, instead of having to ask around for different credentials. If account credentials are changed for a subscription, all the managers have to do is just change the subscription on SubSeer, then the members with valid permissions can see the new updated account credentials, instead of having to pester others to find them out.
 <br><br>
-We implemented this using TypeScript and HTML. For runtime, we originally used Deno since it supports TypeScript better than Node.js, has built in security measures, and more tools to aid our process. However, Deno Deploy has been sunset, so this fork of the original project is now using Cloudflare Workers. Database was migrated via Hyperdrive, and tests were updated to use Cloudflare Workers' Vitest integration. License is CC0 1.0 Universal License, due to the use of LLMs to write tests and assist in coding.
+We implemented this using TypeScript and HTML. For runtime, we originally used Deno since it supports TypeScript better than Node.js, has built in security measures, and more tools to aid our process. However, Deno Deploy has been sunset, so this fork of the original project is now using Cloudflare Workers. The database was migrated via Hyperdrive, and tests were updated to use Cloudflare Workers' Vitest integration. License is CC0 1.0 Universal License, due to the use of LLMs to write tests and assist in coding.
 <br><br>
 
 # Roles
@@ -49,9 +49,24 @@ Gemini-3.1-Pro <br>
 Claude-Opus-4.5 <br>
 
 # Running the Code
+
+Start the local PostgreSQL database and run the Worker locally:
+
 ```bash
+docker compose up -d
 npm run dev
 ```
+
+The local Wrangler environment connects to the Docker database on
+`127.0.0.1:5432`. Initialize the schema and JWT secret by running the homepage
+integration test against this disposable local database:
+
+```bash
+TEST_DATABASE_URL="postgresql://subseer:subseer@127.0.0.1:5432/subseer" npm test
+```
+
+Production deployment needs a real Cloudflare Hyperdrive resource ID and a
+hosted PostgreSQL database; the local binding above is only for `npm run dev`.
 
 Run the tests with:
 ```bash

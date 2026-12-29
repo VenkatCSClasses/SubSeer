@@ -75,8 +75,6 @@ app.put("/signup", async (c) => {
       ...secrets,
     }).into("user_account");
 
-    console.log(insertResult);
-
     if (insertResult.rowCount !== 1) {
       throw new Error();
     }

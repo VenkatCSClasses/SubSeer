@@ -1,5 +1,6 @@
 import knex from "knex";
 import type { Knex } from "knex";
+import pg from "pg";
 import { env as cloudflareEnv } from "cloudflare:workers";
 import { up as createInitialSchema } from "./migrations/20260410000000-initial-schema.ts";
 import { up as addLoginNonce } from "./migrations/20260410010000-ignore-salt-use-key-for-login.ts";
@@ -12,16 +13,37 @@ type WorkerDatabaseEnv = {
 
 const workerEnv = cloudflareEnv as unknown as WorkerDatabaseEnv;
 
-export const db = knex({
-  client: "pg",
-  connection: workerEnv.HYPERDRIVE?.connectionString ??
-    workerEnv.DATABASE_URL ??
-    "postgresql://subseer:subseer@localhost:5432/subseer",
-  pool: {
-    min: 0,
-    max: 5,
+let knexInstance: Knex | undefined;
+
+function getKnex(): Knex {
+  if (!knexInstance) {
+    knexInstance = knex({
+      client: "pg",
+      connection: workerEnv.HYPERDRIVE?.connectionString ??
+        workerEnv.DATABASE_URL ??
+        "postgresql://subseer:subseer@localhost:5432/subseer",
+      pool: {
+        min: 0,
+        max: 5,
+      },
+    });
+    (knexInstance.client as unknown as { driver: typeof pg }).driver = pg;
+  }
+
+  return knexInstance;
+}
+
+export const db = new Proxy(function () {}, {
+  apply(_target, _thisArg, args) {
+    const instance = getKnex();
+    return Reflect.apply(instance, instance, args);
   },
-});
+  get(_target, property) {
+    const instance = getKnex();
+    const value = Reflect.get(instance, property, instance);
+    return typeof value === "function" ? value.bind(instance) : value;
+  },
+}) as unknown as Knex;
 
 export async function runMigrations() {
   await db.schema.createTableIfNotExists("knex_migrations", (table) => {

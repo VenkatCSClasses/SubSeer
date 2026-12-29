@@ -4,7 +4,7 @@
   "description": "SubSeer is a household subscription website made for families/roommates to share and update credentials.",
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "wrangler dev --env local",
     "deploy": "wrangler deploy",
     "preview": "wrangler preview",
     "test": "vitest run --config vitest.config.ts && vitest run --config vitest.node.config.ts"
